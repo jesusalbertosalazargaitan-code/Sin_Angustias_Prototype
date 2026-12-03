@@ -12,6 +12,14 @@ public class PlayerStamina : MonoBehaviour
     public float exhaustionCooldown = 2.5f;
     public float minSprintThreshold = 25f;
 
+    [Header("Mejoras por Reliquias")]
+    // [0] = 1ra reliquia, [1] = 2da reliquia, [2] = 3ra reliquia
+    public float[] maxStaminaTiers = { 125f, 160f, 200f };
+    public float[] regenRateTiers = { 22f, 27f, 35f };
+    public float[] exhaustedRegenTiers = { 15f, 19f, 25f };
+
+    private int relicsCollectedCount = 0;
+
     [Header("Referencias")]
     public PlayerController playerController;
 
@@ -36,6 +44,36 @@ public class PlayerStamina : MonoBehaviour
     private void Start()
     {
         OnStaminaUpdated?.Invoke(NormalizedStamina, IsExhausted);
+    }
+
+    public void UpgradeStaminaFromRelic()
+    {
+        // Aplicamos cada mejora verificando el límite de cada arreglo por seguridad
+        if (relicsCollectedCount < maxStaminaTiers.Length)
+        {
+            maxStamina = maxStaminaTiers[relicsCollectedCount];
+        }
+
+        if (relicsCollectedCount < regenRateTiers.Length)
+        {
+            regenRate = regenRateTiers[relicsCollectedCount];
+        }
+
+        if (relicsCollectedCount < exhaustedRegenTiers.Length)
+        {
+            exhaustedRegenRate = exhaustedRegenTiers[relicsCollectedCount];
+        }
+
+        // Rellenamos la estamina actual y quitamos el estado de agotamiento como recompensa
+        currentStamina = maxStamina;
+        IsExhausted = false;
+        cooldownTimer = 0f;
+
+        relicsCollectedCount++;
+
+        OnStaminaUpdated?.Invoke(NormalizedStamina, IsExhausted);
+
+        Debug.Log($"[PlayerStamina] Nivel {relicsCollectedCount} alcanzado. Max: {maxStamina} | Regen: {regenRate} | Exhausted Regen: {exhaustedRegenRate}");
     }
 
     public void SetSprintIntent(bool intent)

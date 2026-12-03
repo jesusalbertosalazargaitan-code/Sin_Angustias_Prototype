@@ -37,6 +37,20 @@ public class RelicItem : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             collected = true;
+
+            // --- CONEXIÓN CON LA ESTAMINA DEL JUGADOR ---
+            // Buscamos el script en el objeto que tocó el trigger (o en su padre por si el collider es un hijo)
+            PlayerStamina playerStamina = other.GetComponentInParent<PlayerStamina>();
+            if (playerStamina != null)
+            {
+                playerStamina.UpgradeStaminaFromRelic();
+            }
+            else
+            {
+                Debug.LogWarning("[RelicItem] El objeto con tag 'Player' no tiene el componente PlayerStamina.");
+            }
+            // --------------------------------------------
+
             RelicInventoryUI inventory = Object.FindObjectOfType<RelicInventoryUI>();
             if (inventory != null)
             {
