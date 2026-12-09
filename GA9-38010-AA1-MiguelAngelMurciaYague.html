@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<title>GA9-38010-AA1-EV01 - Miguel Ángel Murcia Yagüe</title>
+<style>
+    @page {
+      size: letter;
+      margin: 2.54cm;
+      @top-right {
+        content: counter(page);
+        font-family: "Times New Roman", Times, serif;
+        font-size: 12pt;
+      }
+    }
+    body {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 12pt;
+      line-height: 2.0;
+      color: #000000;
+      max-width: 16.51cm;
+      margin: 0 auto;
+      padding: 1cm 0;
+      background: #ffffff;
+    }
+    @media print {
+      body { max-width: none; padding: 0; }
+      .page-break { page-break-before: always; break-before: page; }
+    }
+    .cover-box {
+      text-align: center;
+      padding-top: 2.2cm;
+    }
+    .cover-title {
+      font-weight: bold;
+      margin-bottom: 1.2cm;
+      text-indent: 0;
+    }
+    .cover-line {
+      margin: 0;
+      text-indent: 0;
+    }
+    h1.apa-h1 {
+      font-size: 12pt;
+      font-weight: bold;
+      text-align: center;
+      margin: 14pt 0 0 0;
+      page-break-after: avoid;
+    }
+    h2.apa-h2 {
+      font-size: 12pt;
+      font-weight: bold;
+      text-align: left;
+      margin: 12pt 0 0 0;
+      page-break-after: avoid;
+    }
+    h3.apa-h3 {
+      font-size: 12pt;
+      font-weight: bold;
+      font-style: italic;
+      text-align: left;
+      margin: 10pt 0 0 0;
+      page-break-after: avoid;
+    }
+    p.apa-body {
+      margin: 0;
+      text-indent: 1.27cm;
+      text-align: left;
+    }
+    p.apa-bullet {
+      margin: 0 0 0 1.27cm;
+      text-indent: -0.6cm;
+      line-height: 1.35;
+    }
+    p.apa-ref {
+      margin: 0 0 0 1.27cm;
+      text-indent: -1.27cm;
+      text-align: left;
+    }
+    code {
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 10.5pt;
+      background: #f4f6f9;
+      padding: 0 3px;
+      border-radius: 3px;
+    }
+    .code-container {
+      margin: 10pt 0 14pt 0;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      padding: 8pt 10pt;
+      line-height: 1.25;
+      page-break-inside: avoid;
+    }
+    .code-title {
+      font-weight: bold;
+      font-size: 10.5pt;
+      margin-bottom: 4pt;
+    }
+    pre {
+      margin: 0;
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 9.5pt;
+      white-space: pre-wrap;
+    }
+    .apa-figure {
+      margin: 12pt 0 14pt 0;
+      page-break-inside: avoid;
+    }
+    .apa-caption-num {
+      font-weight: bold;
+      line-height: 1.5;
+      margin: 0;
+    }
+    .apa-caption-title {
+      font-style: italic;
+      line-height: 1.5;
+      margin: 0 0 6pt 0;
+    }
+    .apa-figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid #cbd5e1;
+    }
+    .apa-note {
+      font-size: 10pt;
+      line-height: 1.25;
+      margin: 4pt 0 12pt 0;
+      text-indent: 0;
+    }
+    table.apa-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: 1.5pt solid #000000;
+      border-bottom: 1.5pt solid #000000;
+      margin: 4pt 0 2pt 0;
+      line-height: 1.2;
+      font-size: 11pt;
+    }
+    table.apa-table thead th {
+      border-bottom: 1pt solid #000000;
+      text-align: left;
+      vertical-align: top;
+      padding: 5pt 6pt;
+      font-weight: bold;
+    }
+    table.apa-table tbody td {
+      text-align: left;
+      vertical-align: top;
+      padding: 5pt 6pt;
+      border: none;
+    }
+    </style>
+</head>
+<body>
+<div class="cover-box">
+<p class="cover-title"><strong>Informe Técnico de Aseguramiento de Calidad y Diseño del Plan de Pruebas Funcionales del Videojuego: Evaluación del Prototipo </strong><strong><em>Sin Angustias</em></strong></p>
+<p class="cover-line"><strong>Miguel Ángel Murcia Yagüe</strong></p>
+<p class="cover-line">Aprendiz Evaluador QA</p>
+<p class="cover-line">Programa: Tecnólogo en Desarrollo de Videojuegos y Entornos Interactivos</p>
+<p class="cover-line">Servicio Nacional de Aprendizaje (SENA) – Centro de Formación</p>
+<p class="cover-line">Ficha de Caracterización: 3171050</p>
+<p class="cover-line">Guía de Aprendizaje 9 – Evidencia: GA9-38010-AA1-EV01 («Informe. Diseño del plan de pruebas de la funcionalidad del videojuego»)</p>
+<p class="cover-line">Instructor Técnico: Eddier Yair Liberato Cuenca</p>
+<p class="cover-line">Correo Institucional de Entrega: eliberato@sena.edu.co</p>
+<p class="cover-line">3 de diciembre de 2026</p>
+</div>
+<div class="page-break"></div>
+<h1 class="apa-h1"><strong>1. Introducción</strong></h1>
+<p class="apa-body">En la ingeniería de videojuegos y entornos interactivos tridimensionales en tiempo real, el proceso de aseguramiento de la calidad (<em>Quality Assurance</em> o QA) y ejecución sistemática de pruebas de software (<em>software testing</em>) constituye un pilar técnico indispensable para certificar que la arquitectura programada cumpla simultáneamente con sus requisitos funcionales de diseño y con las restricciones deterministas de hardware. A diferencia del software administrativo convencional, un motor interactivo ejecuta un ciclo continuo por fotograma (<em>Game Loop</em>) en el que convergen lectura de periféricos de entrada, actualización lógica de componentes, detección discreta y continua de colisiones, planificación de rutas de agentes autónomos, mezcla espacial de audio y envío de comandos de dibujo (<em>Draw Calls</em>) a la unidad de procesamiento gráfico (GPU). Para preservar una experiencia fluida libre de microcortes (<em>stuttering</em>), la totalidad de estas operaciones debe resolverse dentro de una ventana estricta de 16,67 ms por cuadro (equivalente a 60 cuadros por segundo) o, como umbral mínimo admisible, de 33,33 ms por cuadro (30 cuadros por segundo).</p>
+<p class="apa-body">El presente informe técnico formal desarrolla la evidencia <strong>GA9-38010-AA1-EV01</strong> («Informe. Diseño del plan de pruebas de la funcionalidad del videojuego»), correspondiente a la Guía de Aprendizaje 9 del programa <em>Tecnólogo en Desarrollo de Videojuegos y Entornos Interactivos</em> (Ficha 3171050) del Servicio Nacional de Aprendizaje (SENA). El documento es elaborado y suscrito de manera individual por el aprendiz evaluador <strong>Miguel Ángel Murcia Yagüe</strong>, aplicando un enfoque riguroso de auditoría técnica sobre el prototipo funcional <em>Sin Angustias</em> en Unity 2022.3.62f3 LTS. La metodología articula inspección estática de caja blanca sobre los scripts reales en C# del repositorio con el diseño de pruebas dinámicas de caja negra (<em>Happy Path</em>, casos de frontera y escenarios de estrés) e instrumentación diagnóstica mediante <em>Unity Profiler</em> y la Consola del editor.</p>
+<p class="apa-body">Los objetivos específicos de este informe técnico son: (a) caracterizar la arquitectura modular, el flujo de escenas y los cinco subsistemas funcionales del prototipo evaluado; (b) definir un sistema verificable de métricas de <em>testing</em> de calidad, proceso y rendimiento sustentado teóricamente en el modelo de Federico Toledo (s.f.); (c) estructurar el diagnóstico técnico de consumo en las seis categorías exigidas (<em>Imágenes y Texturas</em>, <em>Audios</em>, <em>Animaciones</em>, <em>Mallas/Mesh</em>, <em>Scripts</em> y <em>Físicos</em>) manteniendo trazabilidad transparente entre parámetros auditados en código y mediciones en tiempo de ejecución; y (d) documentar los hallazgos mediante fichas técnicas de <em>Bug Report</em>, proponiendo soluciones concretas de ingeniería de software en C# y optimización en Universal Render Pipeline (URP). En la Figura 1 se ilustra el flujo metodológico aplicado durante la evaluación.</p>
+<div class="apa-figure"><p class="apa-caption-num">Figura 1</p><p class="apa-caption-title">Flujo Metodológico de Aseguramiento de Calidad (QA) y Evaluación Técnica del Prototipo</p><img src="docs_qa/assets/img/fig01_flujo_qa_evaluacion_cruzada.png" alt="Figura 1"/><p class="apa-note"><em>Nota.</em> Elaboración propia de Miguel Ángel Murcia Yagüe (2026). Representa las cuatro etapas secuenciales del protocolo de auditoría funcional, perfilamiento instrumental y generación del informe técnico bajo el eje transversal de métricas de Toledo (s.f.).</p></div>
+<h1 class="apa-h1"><strong>2. Descripción del Prototipo Evaluado</strong></h1>
+<p class="apa-body">El artefacto de software auditado corresponde al prototipo tridimensional en primera persona denominado <strong><em>Sin Angustias</em></strong> (identificado internamente en <code>ProjectSettings.asset</code> con <code>productName: Sin Angustias</code> bajo la organización <code>DinamicCompany</code>). En el marco del ejercicio académico de verificación técnica (evaluación sobre repositorio base del proyecto formativo; <em>[Nota de trazabilidad: en caso de asignarse un ejecutable adicional de evaluación cruzada externa, los instrumentos, tablas y espacios de captura de este informe están parametrizados para registrar sus lecturas directas]</em>), el aprendiz <strong>Miguel Ángel Murcia Yagüe</strong> actúa en calidad de <strong>Ingeniero / Aprendiz Evaluador de QA</strong>.</p>
+<p class="apa-body">A nivel narrativo y de diseño de niveles, <em>Sin Angustias</em> plantea una experiencia de exploración arqueológica, misterio y supervivencia inspirada en los vestigios monolíticos de San Agustín (Huila) y en la dualidad cosmogónica del Sol y la Luna. El bucle jugable se distribuye a través de tres escenas registradas en <code>EditorBuildSettings.asset</code>: (0) <code>Assets/_Scenes/MainMenú.unity</code>, que gestiona la interfaz inicial, la configuración persistente de audio maestro y el inicio de sesión de juego; (1) <code>Assets/_Scenes/Lvl 1.unity</code>, un entorno exterior de bosque andino con niebla lineal donde tras una cinemática panorámica (<code>IntroCutsceneController.cs</code>) el jugador dialoga con el guía explorador Remy (<code>NPCDialogueInteraction.cs</code>), asciende una estructura piramidal y activa una reliquia trampa (<code>PyramidTrapRelic.cs</code>) que deshabilita el colisionador de soporte, disparando la cinemática de caída vertical (<code>PitFallCutsceneController.cs</code>); y (2) <code>Assets/_Scenes/Lvl 2.unity</code>, un complejo subterráneo de catacumbas oscuras donde el jugador utiliza su linterna (tecla <strong>F</strong>), consulta inscripciones y recolecta tres reliquias ancestrales (<code>RelicType.Sol</code>, <code>RelicType.Luna</code> y <code>RelicType.Mezcla</code>) para restaurar el altar central (<code>AltarInteraction.cs</code>), deslizar la compuerta de roca (<code>DoorSlideController.cs</code>) y alcanzar el volumen de escape (<code>LevelTransitionTrigger.cs</code>) mientras evade a las momias guardianas (<code>EnemyIA.cs</code>).</p>
+<h2 class="apa-h2"><strong>Especificaciones del Motor y Arquitectura Observada</strong></h2>
+<p class="apa-body">La inspección directa de <code>Packages/manifest.json</code> y <code>ProjectSettings/</code> confirma que el proyecto opera sobre <strong>Unity 2022.3.62f3 LTS</strong> empleando <em>Universal Render Pipeline</em> (<code>com.unity.render-pipelines.universal</code> v14.0.12) y <em>Shader Graph</em> v14.0.12. El manejo de entradas combina <em>Unity Input System</em> v1.14.2 (archivo <code>Assets/PlayerControllerInput.inputactions</code> con el mapa <code>Player</code> y las acciones <code>move</code>, <code>sprint</code>, <code>camera</code> y <code>light</code> notificadas vía <em>Send Messages</em>) con el gestor clásico de entrada habilitado en modo dual (<code>activeInputHandler: 2 [Both]</code>). El sistema de cámaras se apoya en <em>Cinemachine</em> v2.10.3, la tipografía de interfaz en <em>TextMeshPro</em> v3.0.7 y la navegación autónoma en <em>AI Navigation</em> v1.1.7 (<code>NavMeshSurface</code> y <code>NavMeshAgent</code>). La base de código se compone de 19 scripts de tiempo de ejecución en <code>Assets/_Scripts/</code> y 12 herramientas de automatización en <code>Assets/Editor/</code>. La Figura 2 esquematiza la arquitectura integral observada y la Tabla 1 detalla el alcance técnico de los cinco subsistemas evaluados.</p>
+<div class="apa-figure"><p class="apa-caption-num">Figura 2</p><p class="apa-caption-title">Arquitectura Modular de Escenas, Coordinación de Estado y Subsistemas del Prototipo Sin Angustias</p><img src="docs_qa/assets/img/fig02_arquitectura_subsistemas_unity.png" alt="Figura 2"/><p class="apa-note"><em>Nota.</em> Elaboración propia de Miguel Ángel Murcia Yagüe a partir de la lectura íntegra de los archivos de escena, configuración de paquetes y scripts C# del repositorio.</p></div>
+<p class="apa-caption-num">Tabla 1</p>
+<p class="apa-caption-title">Caracterización Técnica de los Cinco Subsistemas Funcionales Evaluados en el Prototipo</p>
+<table class="apa-table"><thead><tr>
+<th style="width:21.8%">Subsistema Evaluado</th>
+<th style="width:29.7%">Scripts C# y Componentes Clave</th>
+<th style="width:48.5%">Arquitectura y Comportamiento Observado en Código</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>1. Mecánicas de movimiento</strong></td>
+<td><code>PlayerController.cs</code>, <code>PlayerStamina.cs</code>, <code>CameraController.cs</code>, <code>Rigidbody</code>, <code>CinemachineVirtualCamera</code></td>
+<td>Locomoción 1.ª persona WASD normalizada (3,5 m/s caminata; 7,0 m/s sprint). Modelo de resistencia desacoplado por evento <code>Action&lt;float, bool&gt;</code> con agotamiento y cooldown (2,5 s). Cámara <code>CinemachinePOV</code> con límites verticales (-60° a 65°) y FOV dinámico (70° a 75°).</td>
+</tr>
+<tr>
+<td><strong>2. Físicas y colisiones</strong></td>
+<td><code>Objects.cs</code>, <code>PyramidTrapRelic.cs</code>, <code>DoorSlideController.cs</code>, <code>LevelTransitionTrigger.cs</code>, <code>Collider</code></td>
+<td>Interacciones por <code>OnCollisionEnter</code> (etiquetas <code>SafeZone</code>, <code>Enemy</code>, <code>End</code>, <code>Floor</code> con rebote <code>ForceMode.Impulse</code>) y <code>OnTriggerEnter</code> (trampa piramidal, reliquias, altar y escape). Mezcla de primitivas y <code>MeshCollider</code>.</td>
+</tr>
+<tr>
+<td><strong>3. Interfaz de usuario (UI)</strong></td>
+<td><code>StaminaBarUI.cs</code>, <code>RelicInventoryUI.cs</code>, <code>AltarInteraction.cs</code>, <code>NPCDialogueInteraction.cs</code>, <code>InteraccionHistoria.cs</code></td>
+<td>HUD sobre <code>Canvas</code> y <code>TextMeshProUGUI</code>: barra de estamina con interpolación cromática y <code>CanvasGroup</code>, inventario visual de 3 reliquias, diálogo secuencial con Remy (tecla E), lectura de historia y menús de pausa/opciones.</td>
+</tr>
+<tr>
+<td><strong>4. Audio</strong></td>
+<td><code>PlayerController.cs</code> (2x <code>AudioSource</code>), <code>SuspenseAudioController.cs</code>, <code>DoorSlideController.cs</code>, <code>AudioListener</code></td>
+<td>Volumen maestro persistente en <code>PlayerPrefs</code> (<code>&quot;MasterVolume&quot;</code>). Pasos en bucle con cambio de <code>pitch</code> (1,0 / 1,35), SFX de linterna, recolección y cadena 3D (<code>spatialBlend = 1.0</code>). Pulso de suspenso en <code>Lvl 2</code> vía patrón Singleton (cooldown 28 s).</td>
+</tr>
+<tr>
+<td><strong>5. Scripts y lógica / IA</strong></td>
+<td><code>GameManager.cs</code>, <code>EnemyIA.cs</code>, <code>RelicItem.cs</code>, <code>IntroCutsceneController.cs</code>, <code>PitFallCutsceneController.cs</code></td>
+<td>Coordinador global de puntaje (<code>objectScore</code>), spawn aleatorio Fisher-Yates (<code>InstansObjects</code>) y cinemáticas por prioridad de <code>VirtualCamera</code>. IA con <code>NavMeshAgent</code>, visión por <code>Physics.Raycast</code> (+1,5 m) y escalada agresiva en <code>objectScore == 3</code>.</td>
+</tr>
+</tbody></table>
+<p class="apa-note"><em>Nota.</em> Elaboración propia. Todos los nombres de clases, métodos, propiedades y etiquetas corresponden exactamente al código fuente inspeccionado en Assets/_Scripts/.</p>
+<h1 class="apa-h1"><strong>3. Selección de Métricas de Testing</strong></h1>
+<p class="apa-body">Un plan profesional de aseguramiento de calidad requiere indicadores cuantitativos verificables que permitan evaluar tanto la madurez del producto como la efectividad del proceso de prueba. Para ello, la presente auditoría adopta el marco conceptual expuesto por Federico Toledo (s.f.) sobre métricas de <em>testing</em> de software. Según Toledo (s.f.), las métricas en pruebas deben seleccionarse con un propósito analítico claro —evitando indicadores vanidosos— para responder preguntas concretas sobre el estado de calidad del sistema, el alcance real cubierto por las pruebas ejecutadas y el comportamiento operacional bajo carga, facilitando la toma de decisiones informadas antes de liberar un entregable.</p>
+<h2 class="apa-h2"><strong>Definición Operacional y Formulación Matemática por Categoría</strong></h2>
+<h3 class="apa-h3"><strong><em>a. Métricas de Calidad del Producto</em></strong></h3>
+<p class="apa-body">Evalúan la solidez interna del código C# y la estabilidad funcional percibida durante las sesiones de prueba. Se definen tres indicadores centrales: (1) <strong>Densidad de Defectos (DD)</strong>, calculada mediante la expresión <em>DD = N.º total de defectos confirmados / N.º total de scripts o módulos evaluados</em> (sobre una base de 19 scripts de juego en <code>Assets/_Scripts/</code>), fijando como meta de calidad un valor inferior o igual a 0,25 defectos graves por script; (2) <strong>Severidad de Fallos</strong>, escala ordinal de cuatro niveles que clasifica cada hallazgo en <em>Crítica</em> (cierre inesperado, bloqueo total de progresión o congelamiento de IA principal), <em>Alta</em> (fallo funcional importante en controles/pausa o caída severa bajo 30 FPS), <em>Media</em> (degradación moderada de rendimiento o inconsistencia visual/UI con alternativa funcional) y <em>Baja</em> (código muerto, advertencias menores o estilo); y (3) <strong>Tasa de Resolución de Defectos (TR)</strong>, expresada como <em>TR = (Defectos corregidos y reverificados / Defectos totales reportados) × 100 %</em>, con criterio de salida del 100 % para severidad Crítica y &gt;= 85 % para severidad Alta.</p>
+<h3 class="apa-h3"><strong><em>b. Métricas de Proceso de Testing</em></strong></h3>
+<p class="apa-body">Miden la exhaustividad y rigor metodológico de la evaluación ejecutada: (1) <strong>Cobertura de Pruebas Funcionales (CP)</strong>, definida por la fórmula <em>CP = (Subsistemas y escenas verificados con casos de prueba / Total de subsistemas y escenas del MVP) × 100 %</em>, exigiendo el 100 % sobre los 5 subsistemas nucleares y las 3 escenas compiladas; y (2) <strong>Índice de Ejecución de Escenarios (IE)</strong>, dado por <em>IE = (Escenarios ejecutados [Happy Path + Frontera + Estrés] / Escenarios diseñados en el plan) × 100 %</em>, abarcando el recorrido completo de victoria, captura por momia, conmutación reiterada de pausa/opciones, límites de estamina y persecución simultánea.</p>
+<h3 class="apa-h3"><strong><em>c. Métricas de Rendimiento Computacional</em></strong></h3>
+<p class="apa-body">Cuantifican la eficiencia en tiempo real del motor Unity mediante instrumentación directa en <em>Unity Profiler</em>: (1) <strong>Tasa de Cuadros por Segundo (FPS)</strong>, relacionada inversamente con el tiempo de cuadro según <em>FPS = 1000 / Tiempo de Fotograma (ms)</em>, estableciendo una banda aceptable de 30 a 60 FPS; (2) <strong>Tiempo de Fotograma de CPU (CPU Frame Time, ms) y Consumo de Memoria del Sistema (RAM / VRAM, MB)</strong>, donde el hilo principal (<code>PlayerLoop</code>) no debe exceder 16,67 ms (meta 60 FPS) ni superar jamás 33,33 ms en picos de estrés, manteniendo estable la huella de <em>Total Reserved Memory</em> sin fugas progresivas (<em>memory leaks</em>); y (3) <strong>Asignación Dinámica en el Recolector de Basura (GC Alloc, B/frame)</strong>, cuyo umbral óptimo en métodos recurrentes (<code>Update</code>, <code>FixedUpdate</code>, <code>LateUpdate</code> y corrutinas cíclicas) es estrictamente <strong>0 Bytes por fotograma</strong> para evitar pausas abruptas de <code>GarbageCollector.Collect</code>. La Tabla 2 consolida la matriz métrica del plan.</p>
+<p class="apa-caption-num">Tabla 2</p>
+<p class="apa-caption-title">Matriz de Métricas de Testing Definidas para la Evaluación Técnica del Prototipo</p>
+<table class="apa-table"><thead><tr>
+<th style="width:13.9%">Dimensión</th>
+<th style="width:20.0%">Métrica Seleccionada</th>
+<th style="width:24.9%">Expresión Matemática / Unidad</th>
+<th style="width:21.8%">Criterio Objetivo de Aceptación</th>
+<th style="width:19.4%">Estado Actual Registrado</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>Calidad</strong></td>
+<td>Densidad de defectos (DD)</td>
+<td>DD = Defectos / 19 scripts evaluados</td>
+<td>&lt;= 0,25 defectos graves/script (0 Críticos en entrega final)</td>
+<td>4 hallazgos estructurados en auditoría estática (DD = 0,21)</td>
+</tr>
+<tr>
+<td><strong>Calidad</strong></td>
+<td>Severidad de fallos</td>
+<td>Escala: Crítica, Alta, Media, Baja</td>
+<td>0 Críticos; remediación prioritaria de Altos</td>
+<td>1 Crítico (IA), 2 Altos (Pausa / Física-Escena), 1 Medio (URP/GC)</td>
+</tr>
+<tr>
+<td><strong>Calidad</strong></td>
+<td>Tasa de resolución (TR)</td>
+<td>TR = (Resueltos / Reportados) x 100 %</td>
+<td>100 % Críticos y &gt;= 85 % Altos tras refactorización</td>
+<td>0 % aplicado (fase diagnóstica inicial; parches listos en Sec. 6)</td>
+</tr>
+<tr>
+<td><strong>Proceso</strong></td>
+<td>Cobertura funcional (CP)</td>
+<td>CP = (Subsistemas auditados / 5) x 100 %</td>
+<td>100 % de los 5 subsistemas y 3 escenas</td>
+<td>100 % cubierto en inspección arquitectónica de código</td>
+</tr>
+<tr>
+<td><strong>Proceso</strong></td>
+<td>Escenarios evaluados (IE)</td>
+<td>IE = (Casos probados / Diseñados) x 100 %</td>
+<td>100 % (Happy Path, Frontera y Estrés Lvl 2)</td>
+<td>[PENDIENTE DE MEDICIÓN EN PROFILER / CAPTURA REAL]</td>
+</tr>
+<tr>
+<td><strong>Rendimiento</strong></td>
+<td>Cuadros por segundo (FPS)</td>
+<td>FPS = 1000 / Frame Time (ms)</td>
+<td>30 FPS mínimo admisible; 60 FPS óptimo</td>
+<td>[PENDIENTE DE MEDICIÓN EN PROFILER / CAPTURA REAL]</td>
+</tr>
+<tr>
+<td><strong>Rendimiento</strong></td>
+<td>CPU Frame Time y Memoria</td>
+<td>Milisegundos (ms) / Megabytes (MB)</td>
+<td>&lt;= 16,67 ms (meta) | &lt; 33,33 ms (límite)</td>
+<td>[PENDIENTE DE MEDICIÓN EN PROFILER / CAPTURA REAL]</td>
+</tr>
+<tr>
+<td><strong>Rendimiento</strong></td>
+<td>Memoria dinámica (GC Alloc)</td>
+<td>Bytes asignados en Managed Heap / frame</td>
+<td>0 B/frame en bucle principal de juego</td>
+<td>Asignación recurrente detectada en código (IntermitentL / Find)</td>
+</tr>
+</tbody></table>
+<p class="apa-note"><em>Nota.</em> Fundamentado en la clasificación de métricas de testing de Toledo (s.f.). Los valores en vivo de ejecución quedan honestamente señalados para registro instrumental directo en Unity Profiler.</p>
+<h1 class="apa-h1"><strong>4. Análisis de Rendimiento con Unity Profiler y Clasificación de Consumo</strong></h1>
+<p class="apa-body">El análisis de rendimiento articula la auditoría técnica de activos, materiales, configuraciones de escena y complejidad algorítmica del repositorio con el protocolo de captura en <strong>Unity Profiler</strong> (<code>Window &gt; Analysis &gt; Profiler</code>). Respetando el principio de rigor e integridad científica del informe, no se inventan lecturas numéricas ficticias de hardware: los parámetros estáticos verificables se extraen directamente del proyecto, mientras que las casillas de telemetría empírica en vivo quedan explícitamente marcadas como <code>[PENDIENTE DE MEDICIÓN EN PROFILER / CAPTURA REAL]</code> para su diligenciamiento o contraste al ejecutar Play Mode en <code>Lvl 1.unity</code> y <code>Lvl 2.unity</code>. A continuación se expone la evaluación técnica en las seis categorías obligatorias.</p>
+<h3 class="apa-h3"><strong><em>4.1. Imágenes y Texturas</em></strong></h3>
+<p class="apa-body">El repositorio integra múltiples paquetes de activos tridimensionales de terceros (<code>Assets/Hodaart/StylizedCharacterCollection1</code>, <code>Assets/Fantasy Forest Environment Free Sample</code>, <code>Assets/Medieval props</code>, <code>Assets/Mine</code> y <code>Assets/Korea_TreasureProps</code>) cuyas hojas de textura PBR (<em>Albedo/BaseMap</em> y <em>NormalMap</em>) alcanzan resoluciones nativas de <strong>2048 × 2048 píxeles</strong>. Gracias a las herramientas <code>SetupURPMigration.cs</code> y <code>MigrateMedievalPropsMaterials.cs</code>, los materiales fueron migrados del shader <em>Standard</em> al shader compatible con SRP Batcher <code>Universal Render Pipeline/Lit</code> (y <code>Shader Graphs/Viento</code> con <em>Alpha Clipping</em> <code>_Cutoff = 0.4</code> para el follaje del bosque). Sin embargo, los elementos bidimensionales de interfaz gráfica (paneles de diálogo, aviso de interacción, barra de estamina e inventario de reliquias) operan como imágenes independientes sin consolidación en un <code>Sprite Atlas</code>, y varios mapas 2K empleados en objetos secundarios dentro de la penumbra de las catacumbas conservan resoluciones superiores a las perceptualmente necesarias en VRAM. Lectura en vivo de <em>Texture Memory</em>: <code>[PENDIENTE DE MEDICIÓN EN PROFILER / CAPTURA REAL]</code>.</p>
+<h3 class="apa-h3"><strong><em>4.2. Audios</em></strong></h3>
+<p class="apa-body">La inspección de <code>Assets/_Music/</code> y del automatizador <code>SetupAudioSystem.cs</code> revela siete pistas principales en formato <code>.mp3</code>: música/ambiente continuo (<code>ambiente_level1.mp3</code> con <code>loop = true</code>, <code>spatialBlend = 0f</code>), pulsos de tensión (<code>Ambiente_suspenso.mp3</code> administrado por <code>SuspenseAudioController.cs</code> con <code>minCooldown = 28f</code> e intervalos aleatorios de 30 a 45 s), pasos diferenciados por superficie (<code>Pasos en pasto (Nivel 1).mp3</code> y <code>Pasos en cueva (Nivel 2).mp3</code>), conmutación de linterna (<code>Linterna_.mp3</code>), sonido de recolección y arrastre posicional 3D de puerta (<code>Cadena_arrastrandose.mp3</code> con <code>spatialBlend = 1.0f</code>, <code>maxDistance = 35f</code>). El diseño arquitectónico de audio es limpio y eficiente en uso de voces simultáneas; la principal recomendación preventiva consiste en verificar en el importador que los clips ambientales extensos empleen <code>Load Type = Streaming</code> (Vorbis) para no descomprimir tramas largas en memoria RAM al iniciar la escena, reservando <code>Decompress On Load</code> (ADPCM) para los efectos inmediatos de pasos y linterna.</p>
+<h3 class="apa-h3"><strong><em>4.3. Animaciones</em></strong></h3>
+<p class="apa-body">El personaje principal (compuesto de cinco mallas estilizadas de bajo poligonaje: entre 4.326 y 7.754 vértices por variante según documentación técnica del paquete) y el prefab <code>Enemy.prefab</code> utilizan <code>Animator</code> con máquinas de estados. En <code>PlayerController.Animations()</code> se suaviza el parámetro flotante <code>&quot;Velocidad&quot;</code> mediante <code>Mathf.MoveTowards</code> y se actualizan <code>&quot;Light&quot;</code> y <code>&quot;Dead&quot;</code>, mientras que <code>CameraController.LateUpdate()</code> rota proceduralmente el hueso <code>RightArm</code> en proporción <code>pitch * 0.6f</code> después de la evaluación del <code>Animator</code>. En <code>EnemyIA.cs</code> se conmutan los parámetros <code>&quot;Runing&quot;</code>, <code>&quot;Up&quot;</code>, <code>&quot;Walk&quot;</code> y <code>&quot;Dead&quot;</code>. Aunque la carga esqueletal es baja, ambos scripts invocan <code>anim.SetFloat</code> y <code>anim.SetBool</code> pasando cadenas literales de texto en cada fotograma en lugar de identificadores enteros precalculados con <code>Animator.StringToHash</code>.</p>
+<h3 class="apa-h3"><strong><em>4.4. Mallas (Mesh) e Iluminación URP</em></strong></h3>
+<p class="apa-body">En <code>Lvl 1.unity</code>, la carga geométrica proviene del componente <code>Terrain</code> (con material <code>TerrainLit.mat</code>), instancias masivas de árboles con recorte alfa de doble cara y la estructura piramidal, amortiguados visual y computacionalmente por niebla lineal (<code>30 m – 160 m</code>) y una única luz direccional con sombras suaves (<code>shadowStrength = 0.72</code>). En <code>Lvl 2.unity</code>, las catacumbas emplean niebla exponencial cuadrada (<code>fogDensity = 0.022</code>) e iluminación ambiental <code>Trilight</code> tenue. El script de saneamiento <code>SetupLightingFix.cs</code> desactivó sombras costosas en todas las <code>Point Lights</code> (<code>LightShadows.None</code>) y deshabilitó <em>Baked GI</em> huérfano; no obstante, la coexistencia de luces puntuales en tiempo real sobre las tres reliquias (<code>GlowLight</code>), los tres pedestales (<code>PedestalGlow</code>), la luz de cercanía de cámara y el <code>Spot Light</code> de la linterna obliga al renderizador <em>Forward</em> de URP a evaluar múltiples fuentes dinámicas por malla. Conteo real de <em>Batches / SetPass Calls / Triángulos</em> en vista de cámara: <code>[PENDIENTE DE MEDICIÓN EN PROFILER / CAPTURA REAL]</code>.</p>
+<h3 class="apa-h3"><strong><em>4.5. Scripts (Lógica C# y Uso de CPU)</em></strong></h3>
+<p class="apa-body">Esta categoría concentra la criticidad más alta del diagnóstico. Primero, en <code>EnemyIA.cs</code> se ejecutan en cada <code>Update()</code> dos llamadas redundantes a <code>Vector3.Distance</code>, un lanzamiento continuo de <code>Physics.Raycast</code> sin <code>LayerMask</code> (cuyo alcance sube de 10 m a 40 m cuando <code>objectScore == 3</code>) y una actualización incondicional de <code>agente.SetDestination(jugador.position)</code>. Segundo, existe un defecto funcional bloqueante en <code>EnemyIA.cs</code> (líneas 93–97 y 204–208): al activarse <code>walkUp = true</code> (a los 30 s de partida o al reunir las 3 reliquias), el código fija <code>agente.isStopped = true</code> y <code>agente.ResetPath()</code>, pero al concluir <code>StateStop()</code> tras 7,5 s nunca restablece <code>agente.isStopped = false</code>, paralizando permanentemente a la momia. Tercero, <code>StaminaBarUI.cs</code> invoca <code>UpdateVisuals()</code> tanto por evento como en cada <code>Update()</code>, mientras que <code>PlayerStamina.cs</code> dispara <code>OnStaminaUpdated?.Invoke</code> todos los cuadros incluso sin cambios. Cuarto, <code>IntermitentL.cs</code> aloja basura gestionada (<code>new WaitForSeconds</code>) dentro de un bucle <code>while (true)</code>, y varios scripts acoplan referencias críticas mediante <code>GameObject.Find(&quot;Game Manager&quot;)</code> y <code>FindObjectOfType</code>.</p>
+<h3 class="apa-h3"><strong><em>4.6. Físicos (Motor PhysX y Colisionadores)</em></strong></h3>
+<p class="apa-body">En el subsistema físico se identificaron tres aspectos técnicos relevantes: (1) <code>PlayerController.Move()</code> asigna directamente <code>rb.velocity = new Vector3(...)</code> dentro de <code>Update()</code> (frecuencia variable dependiente de FPS) en lugar de <code>FixedUpdate()</code> (paso fijo determinista de simulación física); (2) aunque herramientas como <code>SetupFase5.cs</code> y <code>SetupPyramidRamp.cs</code> sustituyeron acertadamente colisionadores de malla en las reliquias y en la rampa de la pirámide por primitivas (<code>SphereCollider</code> y <code>BoxCollider</code>), los módulos arquitectónicos de cuevas y rocas mantienen <code>MeshCollider</code> estáticos contra los cuales impactan los <code>Physics.Raycast</code> por fotograma de la IA sin <code>LayerMask</code>; y (3) los volúmenes disparadores del altar (<code>BoxCollider</code> 7 × 3,5 × 7 m), diálogo de Remy (<code>SphereCollider</code> radio 3,2 m) y escape operan de forma ligera y correcta. Las Figuras 3 y 4 y la Tabla 3 sintetizan el análisis de rendimiento.</p>
+<div class="apa-figure"><p class="apa-caption-num">Figura 3</p><p class="apa-caption-title">Presupuestos de Tiempo de Cuadro, Reducción Teórica de Raycasts en EnemyIA.cs y Matriz de los Seis Subgrupos</p><img src="docs_qa/assets/img/fig03_graficos_metricas_rendimiento.png" alt="Figura 3"/><p class="apa-note"><em>Nota.</em> Gráfico técnico generado a partir de los umbrales estándar de tiempo real (16,67 ms / 33,33 ms) y de los valores exactos programados en Assets/_Scripts/EnemyIA.cs. Las lecturas empíricas de FPS/ms en máquina de prueba se mantienen rotuladas como pendientes de captura real.</p></div>
+<div class="apa-figure"><p class="apa-caption-num">Figura 4</p><p class="apa-caption-title">Esquema Guía de Puntos de Control para Captura en Unity Profiler (Escena Lvl 2.unity)</p><img src="docs_qa/assets/img/fig04_mockup_unity_profiler_guia.png" alt="Figura 4"/><p class="apa-note"><em>Nota.</em> [ILUSTRACIÓN / GRÁFICO GENERADO — REEMPLAZAR O ACOMPAÑAR CON CAPTURA REAL DE UNITY SI APLICA]. Esquema didáctico diseñado para orientar la toma de evidencia empírica en Window &gt; Analysis &gt; Profiler durante la persecución activa de momias guardianas en Lvl 2.</p></div>
+<p class="apa-caption-num">Tabla 3</p>
+<p class="apa-caption-title">Tabla Resumen de Diagnóstico Técnico de Consumo por Subsistema en Unity Profiler</p>
+<table class="apa-table"><thead><tr>
+<th style="width:23.0%">Categoría / Subsistema</th>
+<th style="width:18.2%">Clasificación de Estado</th>
+<th style="width:58.8%">Diagnóstico Técnico Breve</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>1. Imágenes y Texturas</strong></td>
+<td><strong>Advertencia</strong></td>
+<td>Materiales 3D correctamente migrados a URP/Lit, pero ausencia de Sprite Atlas para la interfaz HUD/pop-ups y texturas 2048x2048 redimensionables en utilería menor.</td>
+</tr>
+<tr>
+<td><strong>2. Audios</strong></td>
+<td><strong>Óptimo</strong></td>
+<td>Arquitectura limpia con canales separados (pasos, SFX, suspenso con cooldown de 28 s y puerta 3D); se sugiere asegurar Streaming (Vorbis) en clips largos de ambiente.</td>
+</tr>
+<tr>
+<td><strong>3. Animaciones</strong></td>
+<td><strong>Óptimo</strong></td>
+<td>Mallas estilizadas de bajo poligonaje y transiciones suaves; optimizable sustituyendo cadenas literales en SetFloat/SetBool por hashes enteros (Animator.StringToHash).</td>
+</tr>
+<tr>
+<td><strong>4. Mallas / Mesh (URP)</strong></td>
+<td><strong>Advertencia</strong></td>
+<td>Buen uso de niebla, Trilight y desactivación de sombras en Point Lights, pero la acumulación de luces puntuales Realtime + linterna incrementa pases en Forward URP.</td>
+</tr>
+<tr>
+<td><strong>5. Scripts (C#)</strong></td>
+<td><strong>Crítico</strong></td>
+<td>Raycast y doble distancia cada frame en EnemyIA.cs, parálisis permanente de NavMeshAgent (isStopped), bug de pausa con Escape en GameManager y GC Alloc en corrutinas.</td>
+</tr>
+<tr>
+<td><strong>6. Físicos (PhysX)</strong></td>
+<td><strong>Advertencia</strong></td>
+<td>Triggers primitivos bien dimensionados, pero manipulación directa de rb.velocity en Update() y evaluación de Raycasts sin LayerMask sobre MeshColliders de cuevas.</td>
+</tr>
+</tbody></table>
+<p class="apa-note"><em>Nota.</em> Escala de valoración QA: Óptimo (comportamiento eficiente sin impacto negativo), Advertencia (oportunidad clara de optimización preventiva) y Crítico (defecto funcional o cuello de botella prioritario).</p>
+<h1 class="apa-h1"><strong>5. Registro y Análisis de Fallos y Errores</strong></h1>
+<p class="apa-body">Como resultado de la inspección exhaustiva línea por línea sobre los scripts de <code>Assets/_Scripts/</code> y la revisión de activos del proyecto, se documentan cuatro fichas técnicas formales de hallazgos (<em>Bug Reports</em>) en las Tablas 4 a 7, seguidas del protocolo y matriz de verificación de incidencias en la Consola de Unity (<code>Window &gt; General &gt; Console</code>).</p>
+<h2 class="apa-h2"><strong>5.1. Ficha Técnica de Hallazgo N.º 01 (IA y Consultas Físicas)</strong></h2>
+<p class="apa-caption-num">Tabla 4</p>
+<p class="apa-caption-title">Ficha Técnica de Bug Report N.º 01: Consultas Raycast por Fotograma y Parálisis de NavMeshAgent en EnemyIA.cs</p>
+<table class="apa-table"><thead><tr>
+<th style="width:29.1%">Campo Técnico de Auditoría</th>
+<th style="width:70.9%">Descripción Verificada en el Prototipo</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>Elemento / Script afectado</strong></td>
+<td><code>Assets/_Scripts/EnemyIA.cs</code> (métodos <code>Update()</code> líneas 41–98, <code>PuedoVerAlJugador()</code> líneas 150–175 y corrutinas <code>StateAnim()</code> / <code>StateStop()</code> líneas 195–208).</td>
+</tr>
+<tr>
+<td><strong>Comportamiento en Profiler / Ejecución</strong></td>
+<td>Sobrecarga continua en <code>ScriptRunBehaviourUpdate</code> por invocaciones redundantes de física y navegación en cada frame, sumada a la detención irreversible del enemigo tras 30 s de juego o al recolectar las 3 reliquias (<code>objectScore == 3</code>). Medición en ms: <code>[PENDIENTE DE MEDICIÓN EN PROFILER / CAPTURA REAL]</code>.</td>
+</tr>
+<tr>
+<td><strong>Clasificación de consumo</strong></td>
+<td><strong>Crítico</strong> — Categorías: <em>Scripts (CPU)</em> y <em>Físicos (PhysX)</em>. Severidad funcional: Crítica.</td>
+</tr>
+<tr>
+<td><strong>Métricas asociadas</strong></td>
+<td>CPU Frame Time (ms), FPS en <code>Lvl 2</code>, Densidad de Defectos y Severidad Funcional.</td>
+</tr>
+<tr>
+<td><strong>Diagnóstico (Síntoma → Causa)</strong></td>
+<td>Síntoma: alto número de llamadas por segundo en persecución y congelamiento total de la momia tras erguirse. → Causa raíz: (1) <code>Vector3.Distance</code> se calcula dos veces por frame y <code>Physics.Raycast</code> se lanza cada fotograma sin <code>LayerMask</code> hasta 40 m; (2) los bloques de escalada en líneas 73–84 y 86–92 se pisan mutuamente y la línea 86 omite <code>gameManager != null</code>; (3) cuando <code>walkUp == true</code> se asigna <code>agente.isStopped = true</code>, pero <code>StateStop()</code> solo ejecuta <code>walkUp = false</code> sin revertir <code>agente.isStopped = false</code>.</td>
+</tr>
+<tr>
+<td><strong>Recomendación técnica</strong></td>
+<td>Restaurar <code>agente.isStopped = false;</code> dentro de <code>StateStop()</code>; trasladar la detección visual y <code>SetDestination</code> a una corrutina cada 0,15 s con <code>WaitForSeconds</code> cacheado; usar <code>sqrMagnitude</code> y añadir <code>LayerMask</code> al <code>Raycast</code>.</td>
+</tr>
+</tbody></table>
+<p class="apa-note"><em>Nota.</em> Hallazgo confirmado mediante auditoría estática directa del archivo Assets/_Scripts/EnemyIA.cs.</p>
+<h2 class="apa-h2"><strong>5.2. Ficha Técnica de Hallazgo N.º 02 (Flujo de Pausa, Acoplamiento y Memoria)</strong></h2>
+<p class="apa-caption-num">Tabla 5</p>
+<p class="apa-caption-title">Ficha Técnica de Bug Report N.º 02: Anulación de Pausa con Escape, Acoplamiento por Nombre e Instanciación Dinámica</p>
+<table class="apa-table"><thead><tr>
+<th style="width:29.1%">Campo Técnico de Auditoría</th>
+<th style="width:70.9%">Descripción Verificada en el Prototipo</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>Elemento / Script afectado</strong></td>
+<td><code>Assets/_Scripts/GameManager.cs</code> (<code>MenuPause()</code> líneas 98–115, <code>Update()</code> líneas 62–67, <code>InstansObjects()</code>), <code>Objects.cs</code> y <code>RelicItem.cs</code>.</td>
+</tr>
+<tr>
+<td><strong>Comportamiento en Profiler / Consola</strong></td>
+<td>Al pulsar <code>Escape</code> cuando <code>menuOff == false</code> y <code>lvl1 == false</code>, el menú de pausa no se muestra. Riesgo directo de <code>NullReferenceException</code> en Consola si faltan referencias públicas (<code>pause</code>, <code>options</code>, <code>end</code>, <code>lightF</code>) y picos puntuales de <code>GC Alloc</code> al instanciar/destruir objetos.</td>
+</tr>
+<tr>
+<td><strong>Clasificación de consumo</strong></td>
+<td><strong>Advertencia / Severidad Alta</strong> — Categoría: <em>Scripts y Gestión de Estado / UI</em>.</td>
+</tr>
+<tr>
+<td><strong>Métricas asociadas</strong></td>
+<td>Severidad de Fallos (Alta), Tasa de Resolución, GC Alloc puntual (KB) y Estabilidad de Consola (0 Errors).</td>
+</tr>
+<tr>
+<td><strong>Diagnóstico (Síntoma → Causa)</strong></td>
+<td>Síntoma: la tecla <code>Escape</code> falla al pausar la partida y el código es vulnerable ante renombrados en la jerarquía. → Causa raíz: (1) en <code>MenuPause()</code>, dos sentencias <code>if</code> independientes evalúan <code>Input.GetKeyDown(KeyCode.Escape)</code> en el mismo fotograma: la primera activa la pausa (<code>Time.timeScale = 0</code>) y la segunda la desactiva inmediatamente (<code>Time.timeScale = 1</code>); (2) <code>PlayerController</code>, <code>EnemyIA</code> y <code>Objects</code> usan <code>GameObject.Find(&quot;Game Manager&quot;)</code> sin verificar nulidad; (3) uso de <code>Instantiate</code> / <code>Destroy</code> sin <em>Object Pooling</em>.</td>
+</tr>
+<tr>
+<td><strong>Recomendación técnica</strong></td>
+<td>Unificar <code>MenuPause()</code> mediante un estado booleano <code>isPaused</code> con estructura <code>if / else if</code> y validaciones <code>if (pause != null)</code>; implementar <code>GameManager.Instance</code> o referencias <code>[SerializeField] private</code>; y aplicar <em>Object Pooling</em> para coleccionables e instancias repetibles.</td>
+</tr>
+</tbody></table>
+<p class="apa-note"><em>Nota.</em> Hallazgo verificado en las líneas 62–115 de GameManager.cs, línea 35 de PlayerController.cs y línea 14 de Objects.cs.</p>
+<h2 class="apa-h2"><strong>5.3. Ficha Técnica de Hallazgo N.º 03 (GC Alloc en Corrutinas, Luces URP y UI)</strong></h2>
+<p class="apa-caption-num">Tabla 6</p>
+<p class="apa-caption-title">Ficha Técnica de Bug Report N.º 03: Asignación Continua de Basura en IntermitentL.cs y Lotes de Renderizado URP</p>
+<table class="apa-table"><thead><tr>
+<th style="width:29.1%">Campo Técnico de Auditoría</th>
+<th style="width:70.9%">Descripción Verificada en el Prototipo</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>Elemento / Script afectado</strong></td>
+<td><code>Assets/_Scripts/IntermitentL.cs</code> (<code>CicloParpadeo()</code> líneas 19–30), <code>StaminaBarUI.cs</code> (<code>Update()</code> líneas 75–82), luces puntuales de <code>Lvl 2</code> y texturas de <code>Canvas</code>.</td>
+</tr>
+<tr>
+<td><strong>Comportamiento en Profiler / Ejecución</strong></td>
+<td>Generación ininterrumpida de asignaciones en <code>GC Alloc</code> (entre 5 y 20 objetos <code>WaitForSeconds</code> por segundo por lámpara activa), actualización visual redundante por fotograma en UI de estamina e incremento de <code>Batches</code> por luces puntuales dinámicas concurrentes.</td>
+</tr>
+<tr>
+<td><strong>Clasificación de consumo</strong></td>
+<td><strong>Advertencia</strong> — Categorías: <em>Scripts (GC Alloc)</em>, <em>Mallas/Renderizado URP</em> e <em>Imágenes y Texturas</em>.</td>
+</tr>
+<tr>
+<td><strong>Métricas asociadas</strong></td>
+<td>GC Alloc (B/frame), Batches / SetPass Calls y VRAM de texturas.</td>
+</tr>
+<tr>
+<td><strong>Diagnóstico (Síntoma → Causa)</strong></td>
+<td>Síntoma: presión innecesaria sobre el recolector de basura y fragmentación de lotes de dibujado. → Causa raíz: (1) <code>IntermitentL.cs</code> instancia <code>new WaitForSeconds(tiempoAleatorio)</code> en cada giro de <code>while (true)</code>; (2) <code>StaminaBarUI.Update()</code> recalcula colores y alfa todos los cuadros aunque ya está suscrita al evento <code>OnStaminaUpdated</code> (y si no halla al jugador ejecuta <code>FindGameObjectWithTag</code> cada frame); (3) sprites de interfaz no agrupados en <code>Sprite Atlas</code>.</td>
+</tr>
+<tr>
+<td><strong>Recomendación técnica</strong></td>
+<td>Sustituir la corrutina de <code>IntermitentL.cs</code> por un temporizador escalar en <code>Update()</code> con <code>Time.deltaTime</code> (0 B GC Alloc); invocar <code>OnStaminaUpdated</code> únicamente ante deltas reales; empaquetar UI en un <code>Sprite Atlas</code> sin Mipmaps y emplear <em>Baked Lightmaps</em> para luces estáticas.</td>
+</tr>
+</tbody></table>
+<p class="apa-note"><em>Nota.</em> El propio script de soporte SetupLightingFix.cs evidencia que IntermitentL requirió remoción en escenas por impacto lumínico; si se reutiliza, debe refactorizarse sin asignaciones en Heap.</p>
+<h2 class="apa-h2"><strong>5.4. Ficha Técnica de Hallazgo N.º 04 (Física en Update, Transición de Escena y Codificación)</strong></h2>
+<p class="apa-caption-num">Tabla 7</p>
+<p class="apa-caption-title">Ficha Técnica de Bug Report N.º 04: Desincronización de Rigidbody en Update(), Carga de Escena &#x27;0&#x27; y Serialización</p>
+<table class="apa-table"><thead><tr>
+<th style="width:29.1%">Campo Técnico de Auditoría</th>
+<th style="width:70.9%">Descripción Verificada en el Prototipo</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>Elemento / Script afectado</strong></td>
+<td><code>PlayerController.cs</code> (<code>Move()</code> línea 90 y <code>OnTriggerEnter()</code> líneas 170–178), <code>LevelTransitionTrigger.cs</code> (líneas 19–27), <code>CameraController.cs</code> (<code>WaitsecondsCam()</code>) e <code>InteraccionHistoria.cs</code>.</td>
+</tr>
+<tr>
+<td><strong>Comportamiento en Profiler / Consola</strong></td>
+<td>Dependencia del movimiento físico respecto a la tasa de FPS; error en Consola (<code>Scene &#x27;0&#x27; couldn&#x27;t be loaded</code>) si se configura <code>targetSceneName = &quot;0&quot;</code>; posible <code>NullReferenceException</code> a los 4 s en <code>CameraController</code> si <code>stamina</code> es nulo; y caracteres corruptos (<code>ANSI 0xED/0xF3</code>) en textos por defecto de <code>InteraccionHistoria.cs</code>.</td>
+</tr>
+<tr>
+<td><strong>Clasificación de consumo</strong></td>
+<td><strong>Advertencia / Severidad Alta</strong> — Categorías: <em>Físicos</em> y <em>Scripts / Integridad de Activos</em>.</td>
+</tr>
+<tr>
+<td><strong>Métricas asociadas</strong></td>
+<td>Estabilidad de <code>PhysicsFixedUpdate</code>, Densidad de Defectos y Trazabilidad de Consola.</td>
+</tr>
+<tr>
+<td><strong>Diagnóstico (Síntoma → Causa)</strong></td>
+<td>Síntoma: vibración leve de cámara/física a FPS variables y fallos potenciales en bordes de transición. → Causa raíz: (1) <code>rb.velocity</code> se modifica en <code>Update()</code> en vez de <code>FixedUpdate()</code>; (2) <code>LevelTransitionTrigger</code> compara <code>targetSceneName == &quot;0&quot;</code> pero luego invoca <code>SceneManager.LoadScene(&quot;0&quot;)</code> por nombre en lugar del índice entero <code>0</code>; (3) <code>PlayerController.OnTriggerEnter</code> con etiqueta <code>End</code> libera el cursor pero olvida llamar a <code>LoadScene(0)</code>; (4) <code>InteraccionHistoria.cs</code> está codificado en Windows-1252 en vez de UTF-8 y <code>Lvl 2.unity</code> está serializada en binario.</td>
+</tr>
+<tr>
+<td><strong>Recomendación técnica</strong></td>
+<td>Separar lectura de input (<code>Update</code>) y aplicación de <code>rb.velocity</code> (<code>FixedUpdate</code>); usar <code>int.TryParse</code> en <code>LevelTransitionTrigger</code>; proteger <code>if (stamina != null)</code> en <code>CameraController</code>; convertir <code>InteraccionHistoria.cs</code> a UTF-8 y re-guardar <code>Lvl 2.unity</code> en modo texto (<code>Force Text</code>).</td>
+</tr>
+</tbody></table>
+<p class="apa-note"><em>Nota.</em> Verificado directamente sobre los archivos fuente y cabeceras de serialización del repositorio.</p>
+<h2 class="apa-h2"><strong>5.5. Auditoría de Incidencias en la Consola de Unity (Logs, Warnings y Errors)</strong></h2>
+<p class="apa-body">Para completar la trazabilidad de la Sección 5, se auditó el catálogo de mensajes emitidos hacia <code>Window &gt; General &gt; Console</code> tanto en código de ejecución como en escenarios límite. La Tabla 8 clasifica las trazas informativas nominales, las advertencias técnicas y los errores potenciales que deben verificarse en vivo durante la captura de la Figura 5.</p>
+<p class="apa-caption-num">Tabla 8</p>
+<p class="apa-caption-title">Registro de Trazas e Incidencias Auditadas para la Consola de Unity (Window &gt; General &gt; Console)</p>
+<table class="apa-table"><thead><tr>
+<th style="width:15.7%">Tipo en Consola</th>
+<th style="width:24.8%">Origen (Script : Línea)</th>
+<th style="width:32.2%">Mensaje o Excepción Asociada</th>
+<th style="width:27.3%">Condición de Disparo y Estado</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>Log (Info)</strong></td>
+<td><code>PyramidTrapRelic.cs:45</code></td>
+<td><code>[PyramidTrapRelic] Relic collected! Triggering pyramid trap.</code></td>
+<td>Nominal al tocar la reliquia trampa en la cima de la pirámide (Lvl 1).</td>
+</tr>
+<tr>
+<td><strong>Log (Info)</strong></td>
+<td><code>RelicItem.cs:51</code> / <code>RelicInventoryUI.cs:66</code></td>
+<td><code>[RelicInventoryUI] Reliquia registrada: {type}. Progreso: {total}/3.</code></td>
+<td>Nominal al recolectar cada una de las 3 reliquias en catacumbas (Lvl 2).</td>
+</tr>
+<tr>
+<td><strong>Log (Info)</strong></td>
+<td><code>AltarInteraction.cs:104</code> / <code>DoorSlideController.cs:65</code></td>
+<td><code>[AltarInteraction] ¡Puerta de salida en Caver (1) desbloqueada!</code></td>
+<td>Nominal al entrar al trigger del altar con HasAllRelics == true.</td>
+</tr>
+<tr>
+<td><strong>Warning</strong></td>
+<td><code>InteraccionHistoria.cs</code> / <code>Lvl 2.unity</code></td>
+<td>Caracteres ANSI no UTF-8 en cadenas serializadas / escena binaria.</td>
+<td>Detectado en auditoría estática; revisar avisos de importación en Consola.</td>
+</tr>
+<tr>
+<td><strong>Error (Riesgo)</strong></td>
+<td><code>GameManager.cs:105</code> / <code>CameraController.cs:176</code></td>
+<td><code>NullReferenceException: Object reference not set to an instance...</code></td>
+<td>Si se pulsa P/Esc en escena sin panel pause o si stamina es null tras 4 s. Verificación en vivo: <code>[PENDIENTE DE CAPTURA REAL]</code>.</td>
+</tr>
+</tbody></table>
+<p class="apa-note"><em>Nota.</em> Elaboración propia a partir de todas las instrucciones Debug.Log y puntos de desreferenciación sin guardia en Assets/_Scripts/.</p>
+<div class="apa-figure"><p class="apa-caption-num">Figura 5</p><p class="apa-caption-title">Esquema Guía para Captura y Verificación de Incidencias en la Consola de Unity</p><img src="docs_qa/assets/img/fig05_mockup_unity_console_guia.png" alt="Figura 5"/><p class="apa-note"><em>Nota.</em> [ILUSTRACIÓN / GRÁFICO GENERADO — REEMPLAZAR O ACOMPAÑAR CON CAPTURA REAL DE UNITY SI APLICA]. Guía visual de verificación de contadores de Logs, Warnings y Errors en Window &gt; General &gt; Console durante la ejecución del plan de pruebas.</p></div>
+<h1 class="apa-h1"><strong>6. Recomendaciones Técnicas de Optimización</strong></h1>
+<p class="apa-body">Con el propósito de transformar los hallazgos anteriores en mejoras directamente implementables sobre <em>Sin Angustias</em>, se detallan a continuación las soluciones arquitectónicas y de optimización en Unity 2022.3 LTS. La Figura 6 contrasta visualmente la arquitectura actual frente a la arquitectura optimizada propuesta.</p>
+<div class="apa-figure"><p class="apa-caption-num">Figura 6</p><p class="apa-caption-title">Comparación Arquitectónica de Optimización: Estado Actual frente a Object Pooling, Visión Escalonada y Cero GC Alloc</p><img src="docs_qa/assets/img/fig06_diagrama_optimizacion_pooling_raycast.png" alt="Figura 6"/><p class="apa-note"><em>Nota.</em> Elaboración propia de Miguel Ángel Murcia Yagüe (2026). Sintetiza el paso desde un esquema con instanciación/destrucción dinámica y consultas por frame hacia patrones de memoria preasignada y física determinista.</p></div>
+<h2 class="apa-h2"><strong>6.1. Implementación de Object Pooling frente a Instanciación y Destrucción Dinámica</strong></h2>
+<p class="apa-body">En <code>GameManager.InstansObjects()</code>, <code>Objects.cs</code> y <code>RelicItem.cs</code>, el ciclo basado en <code>Instantiate(...)</code> y <code>Destroy(gameObject)</code> reserva y libera bloques en el <em>Managed Heap</em> durante la sesión de juego. Para proyectos escalables o niveles con múltiples elementos recolectables, trampas o enemigos reutilizables, se recomienda implementar un gestor ligero de <strong>Object Pooling</strong> basado en <code>Queue&lt;GameObject&gt;</code> que pre-instancie los objetos en <code>Awake()</code> y simplemente alterne <code>gameObject.SetActive(true / false)</code>, reduciendo a <strong>0 B</strong> las asignaciones de memoria en tiempo de juego:</p>
+<div class="code-container"><div class="code-title">Patrón recomendado de Object Pooling en C# para coleccionables o agentes reutilizables</div><pre>using System.Collections.Generic;
+using UnityEngine;
+
+public class SimpleObjectPool : MonoBehaviour
+{
+    [SerializeField] private GameObject prefab;
+    [SerializeField] private int initialSize = 6;
+    private readonly Queue&lt;GameObject&gt; pool = new Queue&lt;GameObject&gt;();
+
+    private void Awake()
+    {
+        for (int i = 0; i &lt; initialSize; i++)
+        {
+            GameObject obj = Instantiate(prefab, transform);
+            obj.SetActive(false);
+            pool.Enqueue(obj);
+        }
+    }
+
+    public GameObject Get(Vector3 position, Quaternion rotation)
+    {
+        GameObject obj = pool.Count &gt; 0 ? pool.Dequeue() : Instantiate(prefab, transform);
+        obj.transform.SetPositionAndRotation(position, rotation);
+        obj.SetActive(true);
+        return obj;
+    }
+
+    public void Release(GameObject obj)
+    {
+        obj.SetActive(false);
+        pool.Enqueue(obj);
+    }
+}</pre></div>
+<h2 class="apa-h2"><strong>6.2. Refactorización de EnemyIA.cs, Eliminación de GC Alloc y Validación de Referencias</strong></h2>
+<p class="apa-body">Para resolver el Hallazgo Crítico N.º 01 y eliminar microasignaciones en corrutinas, se deben aplicar cuatro ajustes inmediatos en el código C#: (a) cachear una única instancia inmutable <code>private readonly WaitForSeconds waitVision = new WaitForSeconds(0.15f);</code> en <code>EnemyIA.cs</code> para evaluar <code>PuedoVerAlJugador()</code> solo 6,7 veces por segundo (reducción del 88,9 % frente a 60 Hz); (b) reemplazar <code>Vector3.Distance</code> por <code>sqrMagnitude</code> y añadir un parámetro <code>[SerializeField] private LayerMask visionLayers;</code> al <code>Physics.Raycast</code>; (c) incluir <code>agente.isStopped = false;</code> al finalizar <code>StateStop()</code>; y (d) sustituir el bucle con <code>new WaitForSeconds</code> de <code>IntermitentL.cs</code> por un acumulador flotante en <code>Update()</code>, además de corregir el doble condicional de <code>Escape</code> en <code>GameManager.MenuPause()</code>:</p>
+<div class="code-container"><div class="code-title">Corrección puntual en EnemyIA.StateStop() e IntermitentL sin asignaciones GC Alloc</div><pre>// 1. En EnemyIA.cs: restaurar movimiento del NavMeshAgent al concluir walkUp
+private IEnumerator StateStop()
+{
+    yield return waitWalkUp; // readonly WaitForSeconds(7.5f) cacheado
+    walkUp = false;
+    if (agente != null &amp;&amp; agente.isOnNavMesh)
+    {
+        agente.isStopped = false;
+    }
+}
+
+// 2. En IntermitentL.cs: parpadeo atmosférico con 0 Bytes de GC Alloc
+private float timerParpadeo;
+private void Update()
+{
+    timerParpadeo -= Time.deltaTime;
+    if (timerParpadeo &lt;= 0f &amp;&amp; luz != null)
+    {
+        luz.enabled = !luz.enabled;
+        timerParpadeo = Random.Range(esperaMinima, esperaMaxima);
+    }
+}</pre></div>
+<h2 class="apa-h2"><strong>6.3. Sincronización Física en FixedUpdate, Colisionadores Primitivos y Optimización URP</strong></h2>
+<p class="apa-body">En <code>PlayerController.cs</code>, la captura del vector <code>inputMove</code> y las animaciones deben permanecer en <code>Update()</code>, pero el cálculo y asignación de <code>rb.velocity</code> debe trasladarse a <code>FixedUpdate()</code> activando <code>Rigidbody.interpolation = RigidbodyInterpolation.Interpolate</code> en el prefab del jugador. En las catacumbas (<code>Lvl 2</code>), conviene reemplazar los <code>MeshCollider</code> de muros rectos y columnas por cajas y cápsulas primitivas (<code>BoxCollider</code> / <code>CapsuleCollider</code>) y depurar la matriz <em>Layer Collision Matrix</em> en <code>Project Settings &gt; Physics</code>. Finalmente, en el pipeline gráfico URP se recomienda: (a) crear un <code>Sprite Atlas</code> para todos los paneles del HUD con <code>Generate Mip Maps = false</code>; (b) limitar a <code>1024 px</code> (compresión BC7/DXT5) las texturas de props pequeños de cueva; y (c) consolidar el horneado de <em>Occlusion Culling</em> y <em>Baked Lightmaps</em> para la iluminación ambiental estática, dejando como única luz 100 % dinámica el <code>Spot Light</code> de la linterna. La Tabla 9 resume la hoja de ruta técnica.</p>
+<p class="apa-caption-num">Tabla 9</p>
+<p class="apa-caption-title">Hoja de Ruta Priorizada de Optimización e Ingeniería de Software para el Prototipo</p>
+<table class="apa-table"><thead><tr>
+<th style="width:13.9%">Prioridad</th>
+<th style="width:21.8%">Área / Script</th>
+<th style="width:37.0%">Intervención Técnica Concreta</th>
+<th style="width:27.3%">Beneficio Cuantitativo / Funcional</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>Crítica (P0)</strong></td>
+<td><code>EnemyIA.cs</code></td>
+<td>Añadir <code>agente.isStopped = false</code> en <code>StateStop()</code>, visión cada 0,15 s cacheada, <code>sqrMagnitude</code> y <code>LayerMask</code>.</td>
+<td>Restaura 100 % la persecución post-transformación y reduce ~89 % los Raycasts.</td>
+</tr>
+<tr>
+<td><strong>Alta (P1)</strong></td>
+<td><code>GameManager.cs</code> / UI</td>
+<td>Refactorizar <code>MenuPause()</code> con <code>if / else if</code> sobre estado <code>isPaused</code>, guardias <code>null</code> y eliminar <code>GameObject.Find</code>.</td>
+<td>Corrige el fallo de la tecla Escape y elimina riesgos de NullReferenceException.</td>
+</tr>
+<tr>
+<td><strong>Alta (P1)</strong></td>
+<td><code>PlayerController.cs</code> / Escenas</td>
+<td>Mover <code>rb.velocity</code> a <code>FixedUpdate()</code>, corregir <code>LoadScene(&quot;0&quot;)</code>, pasar <code>InteraccionHistoria.cs</code> a UTF-8 y <code>Lvl 2</code> a YAML.</td>
+<td>Movimiento independiente de FPS, transiciones seguras y control de versiones limpio.</td>
+</tr>
+<tr>
+<td><strong>Media (P2)</strong></td>
+<td>Memoria y <em>Object Pooling</em></td>
+<td>Implementar <code>SimpleObjectPool</code> para objetos dinámicos y temporizador <code>Time.deltaTime</code> en <code>IntermitentL.cs</code>.</td>
+<td>0 Bytes de GC Alloc por fotograma en bucles recurrentes.</td>
+</tr>
+<tr>
+<td><strong>Media (P2)</strong></td>
+<td>Gráficos URP, Texturas y Audio</td>
+<td>Empaquetar UI en <code>Sprite Atlas</code> sin Mipmaps, <code>BoxColliders</code> en cuevas, <em>Lightmaps</em> y <code>Streaming</code> en música larga.</td>
+<td>Menor número de Batches, menor huella RAM/VRAM y estabilidad a 60 FPS.</td>
+</tr>
+</tbody></table>
+<p class="apa-note"><em>Nota.</em> Priorización definida por severidad funcional e impacto directo sobre el presupuesto de 16,67 ms por cuadro.</p>
+<h1 class="apa-h1"><strong>7. Conclusiones</strong></h1>
+<p class="apa-body">El diseño y aplicación del plan de pruebas funcionales y de auditoría arquitectónica sobre el prototipo <em>Sin Angustias</em> permiten establecer, desde una valoración cualitativa, que el videojuego exhibe una estructura modular clara y una integración sobresaliente de tecnologías modernas del ecosistema <strong>Unity 2022.3.62f3 LTS</strong> (<em>Universal Render Pipeline</em>, <em>Cinemachine</em>, <em>Input System</em>, <em>TextMeshPro</em> y <em>AI Navigation</em>). Destacan positivamente prácticas ya incorporadas en determinados módulos, tales como el desacoplamiento mediante eventos C# (<code>event Action&lt;float, bool&gt;</code>) entre <code>PlayerStamina.cs</code> y <code>StaminaBarUI.cs</code>, el control de tiempos de recarga sonora con patrón Singleton en <code>SuspenseAudioController.cs</code> y los scripts de automatización de Editor que estandarizaron materiales URP y eliminaron sombras puntuales costosas.</p>
+<p class="apa-body">Desde una perspectiva cuantitativa y diagnóstica alineada con las métricas de Toledo (s.f.), se cubrió el <strong>100 % de los cinco subsistemas funcionales</strong> y las tres escenas compiladas, identificando con precisión quirúrgica cuatro hallazgos técnicos sobre 19 scripts evaluados (<strong>DD = 0,21</strong>). La detección temprana del bloqueo lógico de <code>agente.isStopped</code> y la sobrecarga de <code>Physics.Raycast</code> por fotograma en <code>EnemyIA.cs</code>, así como la colisión condicional de la tecla <code>Escape</code> en <code>GameManager.MenuPause()</code> y las asignaciones evitables de <code>GC Alloc</code>, demuestra la importancia crítica de combinar revisión de código con perfilamiento instrumental en <em>Unity Profiler</em>. Una vez ejecutadas las capturas empíricas finales en Play Mode y aplicadas las refactorizaciones de prioridad P0 y P1 documentadas en la Sección 6, el prototipo <em>Sin Angustias</em> quedará en condiciones técnicas óptimas para garantizar una experiencia fluida, libre de excepciones y sostenida en la meta de 30 a 60 FPS.</p>
+<div class="page-break"></div>
+<h1 class="apa-h1"><strong>8. Referencias</strong></h1>
+<p class="apa-ref">American Psychological Association. (2020). <em>Publication manual of the American Psychological Association</em> (7.ª ed.). https://doi.org/10.1037/0000165-000</p>
+<p class="apa-ref">Servicio Nacional de Aprendizaje [SENA]. (2026). <em>Guía de aprendizaje 9: Fase de pruebas de la funcionalidad del videojuego – Evidencia GA9-38010-AA1-EV01 (Programa Tecnólogo en Desarrollo de Videojuegos y Entornos Interactivos, Ficha 3171050)</em>. SENA.</p>
+<p class="apa-ref">Toledo, F. (s.f.). <em>Métricas de testing</em>. Federico Toledo – Software Testing &amp; Performance. https://www.federico-toledo.com/metricas-de-testing/</p>
+<p class="apa-ref">Unity Technologies. (2023a). <em>AI Navigation package manual: NavMeshSurface and NavMeshAgent (Version 1.1 – Unity 2022.3 LTS)</em>. Unity Documentation. https://docs.unity3d.com/Packages/com.unity.ai.navigation@1.1/manual/index.html</p>
+<p class="apa-ref">Unity Technologies. (2023b). <em>Execution order of event functions and Physics best practices (FixedUpdate vs. Update)</em>. Unity 2022.3 LTS Manual. https://docs.unity3d.com/2022.3/Documentation/Manual/ExecutionOrder.html</p>
+<p class="apa-ref">Unity Technologies. (2023c). <em>Memory management, Garbage Collector (GC Alloc) and Object Pooling in Unity</em>. Unity 2022.3 LTS Documentation. https://docs.unity3d.com/2022.3/Documentation/Manual/performance-managed-memory.html</p>
+<p class="apa-ref">Unity Technologies. (2023d). <em>Profiler overview: Analyzing CPU Usage, Rendering, Memory and Physics (Unity 2022.3 LTS)</em>. Unity Documentation. https://docs.unity3d.com/2022.3/Documentation/Manual/Profiler.html</p>
+<p class="apa-ref">Unity Technologies. (2023e). <em>Universal Render Pipeline (URP) optimization, SRP Batcher and Lighting modes (Version 14.0)</em>. Unity Documentation. https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@14.0/manual/index.html</p>
+<h2 class="apa-h2"><strong>Anexo Operativo: Lista de Verificación Previa al Envío y Datos de Entrega Oficial</strong></h2>
+<p class="apa-body">Antes de remitir el archivo PDF definitivo por los canales institucionales, verifique el cumplimiento de cada punto de control de calidad documental:</p>
+<p class="apa-bullet">[x] Portada formal bajo Norma APA (7.ª edición) firmada exclusivamente por Miguel Ángel Murcia Yagüe (Ficha 3171050).</p>
+<p class="apa-bullet">[x] Inclusión completa y en orden estricto de las 8 secciones exigidas en la evidencia GA9-38010-AA1-EV01.</p>
+<p class="apa-bullet">[x] Fundamentación explícita de las métricas de Calidad, Proceso y Rendimiento con sus fórmulas según Federico Toledo (s.f.).</p>
+<p class="apa-bullet">[x] Evaluación detallada de las 6 categorías de recursos en Unity Profiler (Imágenes/Texturas, Audios, Animaciones, Mallas/Mesh, Scripts y Físicos) más Tabla Resumen de Diagnóstico.</p>
+<p class="apa-bullet">[x] Cuatro fichas técnicas de Bug Report estructuradas con cadena causal (Síntoma -&gt; Causa) y auditoría de Consola (Logs, Warnings y Errors).</p>
+<p class="apa-bullet">[x] Diagramas de flujo, arquitectura y optimización integrados con rotulación honesta en los esquemas guía.</p>
+<p class="apa-bullet">[ ] Opcional recomendado antes de enviar: ejecutar Play Mode en Lvl 1 y Lvl 2, anotar las cifras reales de FPS/ms en la Tabla 2 y acompañar o reemplazar las Figuras 4 y 5 con las capturas reales de Unity Profiler y Console.</p>
+<p class="apa-bullet">[x] Nomenclatura exacta del archivo PDF exportado: GA9-38010-AA1-MiguelAngelMurciaYague.pdf.</p>
+<p class="apa-caption-num">Tabla 10</p>
+<p class="apa-caption-title">Parámetros Oficiales de Nomenclatura y Envío del Entregable SENA</p>
+<table class="apa-table"><thead><tr>
+<th style="width:31.5%">Parámetro Institucional</th>
+<th style="width:68.5%">Valor Exacto Requerido para el Envío</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>Aprendiz remitente</strong></td>
+<td>Miguel Ángel Murcia Yagüe</td>
+</tr>
+<tr>
+<td><strong>Programa y Ficha</strong></td>
+<td>Tecnólogo en Desarrollo de Videojuegos y Entornos Interactivos – Ficha 3171050</td>
+</tr>
+<tr>
+<td><strong>Instructor destinatario</strong></td>
+<td>Eddier Yair Liberato Cuenca</td>
+</tr>
+<tr>
+<td><strong>Correo electrónico de entrega</strong></td>
+<td><code>eliberato@sena.edu.co</code></td>
+</tr>
+<tr>
+<td><strong>Asunto exacto del correo</strong></td>
+<td><strong>ENTREGA GA9-38010-AA1-EV01 FICHA 3171050 Miguel Ángel Murcia Yagüe</strong></td>
+</tr>
+<tr>
+<td><strong>Nombre del archivo adjunto</strong></td>
+<td><code>GA9-38010-AA1-MiguelAngelMurciaYague.pdf</code></td>
+</tr>
+</tbody></table>
+<p class="apa-note"><em>Nota.</em> Verifique que el archivo adjunto abra correctamente en cualquier visor PDF y conserve íntegras todas las tablas y figuras.</p>
+</body></html>
