@@ -16,10 +16,16 @@ public class PlayerController : MonoBehaviour
     
     
     public GameManager gameManager;// Variable para almacenar una referencia al GameManager en la escena, lo que nos permitirá acceder a la puntuación del jugador y otras variables relacionadas con la lógica del juego para controlar el flujo del juego en función de la puntuación y el estado del juego
+    [Header("Linterna")]
+    public bool hasFlashlight = true;
+
     [Header("Audio")]
     public AudioSource footstepSource;
     public AudioSource sfxSource;
     public AudioClip flashlightClip;
+    public AudioSource breathSource;
+    public AudioClip runningEffortClip;
+    public AudioClip exhaustedClip;
 
     [Header("Control de Suelo y Rampas")]
     public float groundCheckDistance = 0.45f;
@@ -48,11 +54,24 @@ public class PlayerController : MonoBehaviour
         headBone = FindChildNamed("mixamorig:Head") ?? FindChildNamed("mixamorig12:Head");
         GameObject gmObj = GameObject.Find("Game Manager");
         if (gmObj != null) gameManager = gmObj.GetComponent<GameManager>();
+        ApplyFlashlightAvailability();
+    }
+    void Start()
+    {
+        ApplyFlashlightAvailability();
+    }
+    void OnDisable()
+    {
+        if (breathSource != null && breathSource.isPlaying)
+        {
+            breathSource.Stop();
+        }
     }
     void Update()
     {
         // Llamamos al método Move para controlar el movimiento del jugador y al método Animations para controlar las animaciones del jugador en cada frame, siempre y cuando el juego no haya terminado
         Move();
+        UpdateStaminaBreathingAudio();
         // Llamamos al método Animations para controlar las animaciones del jugador en cada frame, verificando si se presiona la tecla de ataque y actualizando los parámetros del Animator en función del input de movimiento y la velocidad actual del jugador, siempre y cuando el juego no haya terminado
         Animations();
     }
@@ -73,9 +92,93 @@ public class PlayerController : MonoBehaviour
     }
     public void OnFlashlight()
     {
+        if (!hasFlashlight) return;
         if (sfxSource != null && flashlightClip != null && !GameOver && Time.timeScale > 0f)
         {
             sfxSource.PlayOneShot(flashlightClip, 0.85f);
+        }
+    }
+    private void ApplyFlashlightAvailability()
+    {
+        if (!hasFlashlight)
+        {
+            foreach (Transform t in GetComponentsInChildren<Transform>(true))
+            {
+                if (t == transform) continue;
+                if (t.name.Contains("Linterna"))
+                {
+                    foreach (Renderer r in t.GetComponentsInChildren<Renderer>(true))
+                    {
+                        if (r != null) r.enabled = false;
+                    }
+                    foreach (Light l in t.GetComponentsInChildren<Light>(true))
+                    {
+                        if (l != null)
+                        {
+                            l.enabled = false;
+                            l.gameObject.SetActive(false);
+                        }
+                    }
+                    t.gameObject.SetActive(false);
+                }
+            }
+            if (anim != null)
+            {
+                anim.SetBool("Light", false);
+            }
+        }
+    }
+    private void UpdateStaminaBreathingAudio()
+    {
+        if (breathSource == null || (runningEffortClip == null && exhaustedClip == null)) return;
+
+        if (GameOver || isDying)
+        {
+            if (breathSource.isPlaying) breathSource.Stop();
+            return;
+        }
+
+        if (Time.timeScale <= 0f)
+        {
+            if (breathSource.isPlaying) breathSource.Pause();
+            return;
+        }
+
+        bool exhausted = (stamina != null && stamina.IsExhausted);
+        if (exhausted && exhaustedClip != null)
+        {
+            if (breathSource.clip != exhaustedClip)
+            {
+                breathSource.Stop();
+                breathSource.clip = exhaustedClip;
+                breathSource.loop = true;
+                breathSource.pitch = 1f;
+            }
+            if (!breathSource.isPlaying)
+            {
+                breathSource.Play();
+            }
+        }
+        else if (!exhausted && IsSprinting && runningEffortClip != null)
+        {
+            if (breathSource.clip != runningEffortClip)
+            {
+                breathSource.Stop();
+                breathSource.clip = runningEffortClip;
+                breathSource.loop = true;
+                breathSource.pitch = 1f;
+            }
+            if (!breathSource.isPlaying)
+            {
+                breathSource.Play();
+            }
+        }
+        else
+        {
+            if (breathSource.isPlaying)
+            {
+                breathSource.Stop();
+            }
         }
     }
     void FixedUpdate()
@@ -225,8 +328,12 @@ public class PlayerController : MonoBehaviour
     // Método que se llama para controlar las animaciones del jugador, verificando si se presiona la tecla de ataque y actualizando los parámetros del Animator en función del input de movimiento y la velocidad actual del jugador, siempre y cuando el juego no haya terminado
     public void Animations()
     {
+        if (!hasFlashlight)
+        {
+            anim.SetBool("Light", false);
+        }
         // Si se presiona la tecla F y el juego no ha terminado
-        if (Input.GetKeyDown(KeyCode.F) && GameOver == false)
+        else if (Input.GetKeyDown(KeyCode.F) && GameOver == false)
         {
             // Activamos la animación de linterna estableciendo el parámetro "Light" en el Animator a true
             anim.SetBool("Light", true);
@@ -310,6 +417,10 @@ public class PlayerController : MonoBehaviour
         if (footstepSource != null && footstepSource.isPlaying)
         {
             footstepSource.Pause();
+        }
+        if (breathSource != null && breathSource.isPlaying)
+        {
+            breathSource.Stop();
         }
 
         if (rb != null)

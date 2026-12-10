@@ -52,7 +52,7 @@ public class CameraController : MonoBehaviour
             cameraRoot = player.Find("CameraRoot");
             if (armBone == null)
                 armBone = FindChildRecursive(player, "RightArm");
-            if (armBone != null)
+            if (armBone != null && (playerController == null || playerController.hasFlashlight))
             {
                 armPreLateLocalRot = armBone.localRotation;
                 hasArmPreLateRot = true;
@@ -162,8 +162,10 @@ public class CameraController : MonoBehaviour
         }
         transform.rotation = Quaternion.Euler(pitch, yaw, 0f);
 
+        bool useFlashlightPose = (playerController == null || playerController.hasFlashlight);
+
         // 2. Inclina el brazo derecho suavemente en el plano vertical sin acumular rotación entre frames
-        if (armBone != null && player != null && activeCam == true)
+        if (useFlashlightPose && armBone != null && player != null && activeCam == true)
         {
             armPreLateLocalRot = armBone.localRotation;
             hasArmPreLateRot = true;
@@ -172,7 +174,7 @@ public class CameraController : MonoBehaviour
         }
 
         // 3. Garantiza que la linterna apunte exactamente a donde mira la cámara
-        if (flashlightTransform != null && flashlightTransform != transform && activeCam == true)
+        if (useFlashlightPose && flashlightTransform != null && flashlightTransform != transform && activeCam == true)
         {
             flashlightTransform.rotation = Quaternion.LookRotation(transform.forward, transform.up);
         }

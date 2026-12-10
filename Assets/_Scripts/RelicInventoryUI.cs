@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using TMPro;
 
@@ -21,6 +22,7 @@ public class RelicInventoryUI : MonoBehaviour
     [Header("Audio Recolección")]
     public AudioSource pickupAudioSource;
     public AudioClip pickupClip;
+    public AudioClip enemyScreamClip;
 
     private readonly Color colorIncompleto = new Color(0.70f, 0.70f, 0.70f, 0.85f);
     private readonly Color colorSol = new Color(1.0f, 0.85f, 0.2f, 1.0f);        // Dorado
@@ -50,9 +52,16 @@ public class RelicInventoryUI : MonoBehaviour
         // Actualizar visualmente la UI
         UpdateUI();
 
-        if (pickupAudioSource != null && pickupClip != null)
+        if (pickupAudioSource != null)
         {
-            pickupAudioSource.PlayOneShot(pickupClip);
+            if (pickupClip != null)
+            {
+                pickupAudioSource.PlayOneShot(pickupClip);
+            }
+            if (enemyScreamClip != null)
+            {
+                StartCoroutine(PlayEnemyScreamDelayed());
+            }
         }
 
         // Notificar al GameManager para compatibilidad con contador y EnemyIA
@@ -65,6 +74,15 @@ public class RelicInventoryUI : MonoBehaviour
         int total = (hasSol ? 1 : 0) + (hasLuna ? 1 : 0) + (hasMezcla ? 1 : 0);
         Debug.Log($"[RelicInventoryUI] Reliquia registrada: {type}. Progreso: {total}/3.");
 
+    }
+
+    private IEnumerator PlayEnemyScreamDelayed()
+    {
+        yield return new WaitForSeconds(Random.Range(1.0f, 2.0f));
+        if (pickupAudioSource != null && enemyScreamClip != null)
+        {
+            pickupAudioSource.PlayOneShot(enemyScreamClip);
+        }
     }
 
     public void UpdateUI()

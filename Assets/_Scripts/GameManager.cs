@@ -8,6 +8,18 @@ using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
+    public const string MUSIC_VOLUME_KEY = "MusicVolume";
+    public const string SFX_VOLUME_KEY = "SFXVolume";
+
+    public static float CurrentMusicVolume => Mathf.Clamp01(PlayerPrefs.GetFloat(MUSIC_VOLUME_KEY, 1.0f));
+    public static float CurrentSFXVolume => Mathf.Clamp01(PlayerPrefs.GetFloat(SFX_VOLUME_KEY, 1.0f));
+
+    [Header("Sliders de Audio (Opciones)")]
+    public Slider musicSlider;
+    public Slider sfxSlider;
+
+    private readonly Dictionary<AudioSource, float> baseAudioVolumes = new Dictionary<AudioSource, float>();
+
     [Header("Configuración de Ventana")]
     public int anchoVentana = 1270;
     public int altoVentana = 720;
@@ -27,24 +39,48 @@ public class GameManager : MonoBehaviour
     public int objectScore; // Variable para llevar la cuenta de los objetos recogidos
     void Awake()
     {
-        float savedVolume = PlayerPrefs.GetFloat("MasterVolume", 1.0f);
-        AudioListener.volume = Mathf.Clamp01(savedVolume);
+        AudioListener.volume = 1.0f;
+        ApplyAllAudioVolumes();
         DynamicGI.UpdateEnvironment();
     }
 
     void Start()
     {
         DynamicGI.UpdateEnvironment();
+        ApplyAllAudioVolumes();
+
         if (options != null)
         {
-            Slider volumeSlider = options.GetComponentInChildren<Slider>(true);
-            if (volumeSlider != null)
+            Slider[] sliders = options.GetComponentsInChildren<Slider>(true);
+            for (int i = 0; i < sliders.Length; i++)
             {
-                volumeSlider.SetValueWithoutNotify(AudioListener.volume);
-                volumeSlider.onValueChanged.RemoveListener(SetVolume);
-                volumeSlider.onValueChanged.AddListener(SetVolume);
+                Slider s = sliders[i];
+                if (s == null) continue;
+                if (musicSlider == null && s.gameObject.name == "Slider_Musica")
+                {
+                    musicSlider = s;
+                }
+                else if (sfxSlider == null && s.gameObject.name == "Slider_Efectos")
+                {
+                    sfxSlider = s;
+                }
             }
         }
+
+        if (musicSlider != null)
+        {
+            musicSlider.SetValueWithoutNotify(CurrentMusicVolume);
+            musicSlider.onValueChanged.RemoveListener(SetMusicVolume);
+            musicSlider.onValueChanged.AddListener(SetMusicVolume);
+        }
+
+        if (sfxSlider != null)
+        {
+            sfxSlider.SetValueWithoutNotify(CurrentSFXVolume);
+            sfxSlider.onValueChanged.RemoveListener(SetSFXVolume);
+            sfxSlider.onValueChanged.AddListener(SetSFXVolume);
+        }
+
         UpdateScore(0); // Inicializamos el contador de objetos recogidos a 0
         if (vectors3.Length >= 3) // Verificamos que hay al menos 6 posiciones disponibles para instanciar los objetos
         {
@@ -71,8 +107,11 @@ public class GameManager : MonoBehaviour
     {
         objectScore += add; // Sumamos el valor pasado al contador de objetos recogidos
     }
-    public void OnLight(InputValue value) // Método para controlar la luz con la tecla L, se llama automáticamente al presionar la tecla asignada en el Input System
+    public void OnLight(InputValue value) // Método para controlar la luz con la tecla F, se llama automáticamente al presionar la tecla asignada en el Input System
     {
+        if (lightF == null || !lightF.gameObject.activeInHierarchy) return;
+        PlayerController pc = FindObjectOfType<PlayerController>();
+        if (pc != null && !pc.hasFlashlight) return;
         if (value.isPressed) // Si la tecla está presionada, se cambia el estado de la luz (encendida o apagada)
             lightF.enabled = !lightF.enabled; // Cambiamos el estado de la luz utilizando el operador lógico NOT para alternar entre encendida y apagada
     }
@@ -146,8 +185,16 @@ public class GameManager : MonoBehaviour
     }
     public void PlayGame() // Metodo para iniciar el juego
     {
-        DynamicGI.UpdateEnvironment();
-        SceneManager.LoadScene(sceneChange); // Cargamos la escena del juego con una variable para cambiarla desde el inspector
+        Time.timeScale = 1f;
+        if (ScreenFader.Instance != null)
+        {
+            ScreenFader.Instance.FadeOutAndLoadScene(sceneChange, 1.0f);
+        }
+        else
+        {
+            DynamicGI.UpdateEnvironment();
+            SceneManager.LoadScene(sceneChange); // Cargamos la escena del juego con una variable para cambiarla desde el inspector
+        }
     }
     public void Options() // Metodo para ir a las opciones
     {
@@ -159,11 +206,69 @@ public class GameManager : MonoBehaviour
         options.SetActive(false); // desactivamos el menú de opciones
         menu.SetActive(true); // activamos el menú principal
     }
+    public void SetMusicVolume(float value)
+    {
+        PlayerPrefs.SetFloat(MUSIC_VOLUME_KEY, Mathf.Clamp01(value));
+        PlayerPrefs.Save();
+        AudioListener.volume = 1.0f;
+        ApplyAllAudioVolumes();
+    }
+
+    public void SetSFXVolume(float value)
+    {
+        PlayerPrefs.SetFloat(SFX_VOLUME_KEY, Mathf.Clamp01(value));
+        PlayerPrefs.Save();
+        AudioListener.volume = 1.0f;
+        ApplyAllAudioVolumes();
+    }
+
     public void SetVolume(float value)
     {
-        AudioListener.volume = Mathf.Clamp01(value);
-        PlayerPrefs.SetFloat("MasterVolume", AudioListener.volume);
-        PlayerPrefs.Save();
+        SetMusicVolume(value);
+        SetSFXVolume(value);
+    }
+
+    public void ApplyAllAudioVolumes()
+    {
+        AudioListener.volume = 1.0f;
+        float musicVol = CurrentMusicVolume;
+        float sfxVol = CurrentSFXVolume;
+
+        AudioSource[] sources = FindObjectsOfType<AudioSource>(true);
+        for (int i = 0; i < sources.Length; i++)
+        {
+            AudioSource src = sources[i];
+            if (src == null) continue;
+
+            if (!baseAudioVolumes.TryGetValue(src, out float baseVol))
+            {
+                baseVol = src.volume;
+                baseAudioVolumes[src] = baseVol;
+            }
+
+            bool isMusic = IsMusicAudioSource(src);
+            src.volume = baseVol * (isMusic ? musicVol : sfxVol);
+        }
+    }
+
+    public static bool IsMusicAudioSource(AudioSource src)
+    {
+        if (src == null) return false;
+        string goName = src.gameObject.name;
+        if (goName == "Audio_Ambiente_Menu" || goName == "Audio_Ambiente_Lvl1" || goName.Contains("Audio_Ambiente"))
+        {
+            return true;
+        }
+        if (src.clip != null)
+        {
+            string clipName = src.clip.name;
+            if (clipName.IndexOf("Combat Arms Zombie Ambience", System.StringComparison.OrdinalIgnoreCase) >= 0 ||
+                clipName.IndexOf("ambiente_level1", System.StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                return true;
+            }
+        }
+        return false;
     }
     public void ExitGame() // Metodo para salir del juego
     {

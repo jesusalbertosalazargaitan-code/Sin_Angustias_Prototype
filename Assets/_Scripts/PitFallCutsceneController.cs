@@ -15,8 +15,15 @@ public class PitFallCutsceneController : MonoBehaviour
     public float step2To3Duration = 1.2f;
     public float holdAtBottomDuration = 0.4f;
 
+    [Header("Audio")]
+    public AudioSource fallAudioSource;
+    public AudioClip fallClip;
+    [Range(0f, 1f)]
+    public float fallVolume = 1.0f;
+
     [Header("Scene Transition")]
     public string targetSceneName = "Lvl 2";
+    public float fadeOutDuration = 0.8f;
 
     private bool hasTriggered = false;
 
@@ -44,6 +51,10 @@ public class PitFallCutsceneController : MonoBehaviour
             if (playerController.footstepSource != null && playerController.footstepSource.isPlaying)
             {
                 playerController.footstepSource.Pause();
+            }
+            if (playerController.breathSource != null && playerController.breathSource.isPlaying)
+            {
+                playerController.breathSource.Stop();
             }
             playerController.enabled = false;
         }
@@ -133,8 +144,15 @@ public class PitFallCutsceneController : MonoBehaviour
         if (vcamStep3 != null) vcamStep3.Priority = 40;
         yield return new WaitForSeconds(step2To3Duration + holdAtBottomDuration);
 
-        // Cargar Lvl 2
-        DynamicGI.UpdateEnvironment();
-        SceneManager.LoadScene(targetSceneName);
+        // Cargar Lvl 2 con transición en negro
+        if (ScreenFader.Instance != null)
+        {
+            ScreenFader.Instance.FadeOutAndLoadScene(targetSceneName, fadeOutDuration);
+        }
+        else
+        {
+            DynamicGI.UpdateEnvironment();
+            SceneManager.LoadScene(targetSceneName);
+        }
     }
 }

@@ -7,6 +7,7 @@ public class SuspenseAudioController : MonoBehaviour
     [Header("Configuración de Audio de Suspenso (Solo Lvl 2)")]
     public AudioSource suspenseSource;
     public AudioClip suspenseClip;
+    public AudioClip[] scaryClips;
 
     [Header("Tiempos e Intervalos (segundos)")]
     public float minCooldown = 28f;
@@ -17,6 +18,7 @@ public class SuspenseAudioController : MonoBehaviour
 
     private float lastPlayTime = -999f;
     private float nextRandomPulseTime;
+    private AudioClip lastPlayedClip;
 
     private void Awake()
     {
@@ -64,11 +66,55 @@ public class SuspenseAudioController : MonoBehaviour
         if (Time.time - lastPlayTime < minCooldown)
             return;
 
-        if (suspenseSource == null || suspenseClip == null || suspenseSource.isPlaying)
+        if (suspenseSource == null || suspenseSource.isPlaying)
+            return;
+
+        AudioClip chosen = SelectScaryClip();
+        if (chosen == null)
             return;
 
         lastPlayTime = Time.time;
         nextRandomPulseTime = Time.time + Random.Range(minRandomInterval, maxRandomInterval);
-        suspenseSource.PlayOneShot(suspenseClip, volume);
+        lastPlayedClip = chosen;
+        suspenseSource.PlayOneShot(chosen, volume);
+    }
+
+    private AudioClip SelectScaryClip()
+    {
+        if (scaryClips != null && scaryClips.Length > 0)
+        {
+            int validCount = 0;
+            for (int i = 0; i < scaryClips.Length; i++)
+            {
+                if (scaryClips[i] != null) validCount++;
+            }
+
+            if (validCount > 0)
+            {
+                AudioClip[] valid = new AudioClip[validCount];
+                int idx = 0;
+                for (int i = 0; i < scaryClips.Length; i++)
+                {
+                    if (scaryClips[i] != null) valid[idx++] = scaryClips[i];
+                }
+
+                if (valid.Length == 1)
+                {
+                    return valid[0];
+                }
+
+                for (int attempt = 0; attempt < 6; attempt++)
+                {
+                    AudioClip candidate = valid[Random.Range(0, valid.Length)];
+                    if (candidate != lastPlayedClip)
+                    {
+                        return candidate;
+                    }
+                }
+                return valid[0] != lastPlayedClip ? valid[0] : valid[1];
+            }
+        }
+
+        return suspenseClip;
     }
 }

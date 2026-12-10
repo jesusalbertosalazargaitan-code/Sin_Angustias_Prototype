@@ -11,7 +11,7 @@ public class EnemyIA : MonoBehaviour
     public float visionRate = 10f; // Distancia a la que te ve
     public float roadRate = 30f; // Qué tan lejos puede ir al deambular
     public float tiempoDeEspera = 3f;  // Tiempo que espera en cada punto al deambular
-    public float run = 3f; // Velocidad al perseguir
+    private float run = 3f; // Velocidad al perseguir
     public float walk = 1.5f; // Velocidad al deambular
     private float cronometro; // Para contar el tiempo de espera al deambular
     private GameManager gameManager; // Referencia al GameManager para verificar el puntaje
@@ -25,6 +25,12 @@ public class EnemyIA : MonoBehaviour
     [Header("Sincronización de Muerte")]
     public float killSyncDistance = 0.95f;
     public float deathSequenceDuration = 7.0f;
+
+    [Header("Audio Detección")]
+    public AudioSource enemyAudioSource;
+    public AudioClip playerSpottedClip;
+    public float spottedSoundCooldown = 12f;
+    private float lastSpottedSoundTime = -999f;
     bool GameOver = false; // Si el juego ha terminado (para evitar que la IA siga actuando después de ganar o perder)
     private bool isKilling = false;
     private bool transformado = false; // Bandera para que la transformación de score 3 solo se ejecute una única vez
@@ -39,6 +45,18 @@ public class EnemyIA : MonoBehaviour
             jugador = playerGO.transform;
         }
         anim = GetComponent<Animator>();
+        if (enemyAudioSource == null)
+        {
+            foreach (AudioSource src in GetComponents<AudioSource>())
+            {
+                if (src != null && !src.loop)
+                {
+                    enemyAudioSource = src;
+                    break;
+                }
+            }
+        }
+        ConfigureEnemyAudioSource(enemyAudioSource);
         GameObject gmGO = GameObject.Find("Game Manager");
         if (gmGO != null) gameManager = gmGO.GetComponent<GameManager>();
         agente = GetComponent<NavMeshAgent>();
@@ -46,6 +64,19 @@ public class EnemyIA : MonoBehaviour
         SetNuevoPuntoAleatorio();
         // Iniciar la corrutina para cambiar a caminar erguido después de 30 segundos
         StartCoroutine(StateAnim());
+    }
+
+    private void ConfigureEnemyAudioSource(AudioSource src)
+    {
+        if (src == null) return;
+        src.playOnAwake = false;
+        src.loop = false;
+        src.spatialBlend = 1.0f;
+        src.rolloffMode = AudioRolloffMode.Logarithmic;
+        src.minDistance = 4f;
+        src.maxDistance = 35f;
+        src.priority = 32;
+        src.volume = 1.0f * GameManager.CurrentSFXVolume;
     }
 
     void Update()
@@ -70,6 +101,16 @@ public class EnemyIA : MonoBehaviour
             if (!persiguiendoJugador)
             {
                 persiguiendoJugador = true;
+                if (playerSpottedClip != null && Time.time - lastSpottedSoundTime >= spottedSoundCooldown)
+                {
+                    lastSpottedSoundTime = Time.time;
+                    if (enemyAudioSource == null)
+                    {
+                        enemyAudioSource = gameObject.AddComponent<AudioSource>();
+                    }
+                    ConfigureEnemyAudioSource(enemyAudioSource);
+                    enemyAudioSource.PlayOneShot(playerSpottedClip, 1.0f);
+                }
                 if (SuspenseAudioController.Instance != null)
                 {
                     SuspenseAudioController.Instance.TryPlaySuspense();
