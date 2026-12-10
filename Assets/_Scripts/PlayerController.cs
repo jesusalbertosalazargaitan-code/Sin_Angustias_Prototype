@@ -368,32 +368,6 @@ public class PlayerController : MonoBehaviour
                 TriggerSyncedDeath(collision.transform, enemyAnim, 1.15f);
             }
         }
-
-        // Si el jugador colisiona con el objeto final del nivel y el juego no ha terminado, se verifica si el jugador ha alcanzado la puntuación necesaria para completar el nivel (en este caso, 3 objetos recogidos), y si es así, se carga la escena principal (índice 0) y se desbloquea el cursor para permitir que el jugador interactúe con el menú o la interfaz de usuario después de completar el nivel
-        if (collision.collider.CompareTag("End") && GameOver == false)
-        {
-            // Verificamos si el jugador ha alcanzado la puntuación necesaria para completar el nivel (3 objetos o más recogidos)
-            if (gameManager.objectScore >= 3)
-            {
-                Time.timeScale = 1f;
-                // Desbloqueamos el cursor para permitir que el jugador interactúe con el menú o la interfaz de usuario después de completar el nivel
-                Cursor.lockState = CursorLockMode.None;
-                Cursor.visible = true;
-                // Cargamos la escena principal (índice 0) después de completar el nivel
-                SceneManager.LoadScene(0);
-            }
-        }
-    }
-
-    // Respaldo de seguridad para cuando el objeto final del nivel es un Trigger
-    private void OnTriggerEnter(Collider other)
-    {
-        if (other.CompareTag("End") && GameOver == false && gameManager.objectScore >= 3)
-        {
-            Time.timeScale = 1f;
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
-        }
     }
     // Método que se llama cuando el jugador deja de colisionar con otro objeto, verificando si el objeto dejado de colisionar es una zona segura, y si es así, se establece safeZone en false para indicar que el jugador ya no está en una zona segura
     private void OnCollisionExit(Collision collision) 

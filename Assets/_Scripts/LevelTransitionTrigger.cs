@@ -49,7 +49,7 @@ public class LevelTransitionTrigger : MonoBehaviour
     {
         if (transitioning) return;
 
-        if (other.CompareTag("Player"))
+        if (other.CompareTag("Player") || other.GetComponentInParent<PlayerController>() != null)
         {
             transitioning = true;
             Debug.Log($"[LevelTransitionTrigger] Player entered level transition trigger. Loading '{targetSceneName}'...");
@@ -139,6 +139,14 @@ public class LevelTransitionTrigger : MonoBehaviour
             susp.enabled = false;
         }
 
+        GameManager gm = FindFirstObjectByType<GameManager>();
+        if (gm != null)
+        {
+            gm.menuOff = true;
+            if (gm.pause != null) gm.pause.SetActive(false);
+            if (gm.options != null) gm.options.SetActive(false);
+        }
+
         AudioSource[] allSources = FindObjectsOfType<AudioSource>(true);
         for (int i = 0; i < allSources.Length; i++)
         {
@@ -205,6 +213,7 @@ public class LevelTransitionTrigger : MonoBehaviour
         endVideoPlayer.playOnAwake = false;
         endVideoPlayer.isLooping = false;
         endVideoPlayer.waitForFirstFrame = true;
+        endVideoPlayer.aspectRatio = VideoAspectRatio.FitInside;
         endVideoPlayer.renderMode = VideoRenderMode.RenderTexture;
         endVideoPlayer.targetTexture = runtimeRT;
         endVideoPlayer.audioOutputMode = VideoAudioOutputMode.AudioSource;
@@ -215,6 +224,7 @@ public class LevelTransitionTrigger : MonoBehaviour
 
         endVideoPlayer.prepareCompleted += OnEndVideoPrepared;
         endVideoPlayer.loopPointReached += OnEndVideoFinished;
+        endVideoPlayer.errorReceived += OnEndVideoError;
         endVideoPlayer.Prepare();
     }
 
@@ -235,6 +245,12 @@ public class LevelTransitionTrigger : MonoBehaviour
         FinishEndGameSequence();
     }
 
+    private void OnEndVideoError(VideoPlayer vp, string msg)
+    {
+        Debug.LogError("[LevelTransitionTrigger] EndGame video error: " + msg);
+        FinishEndGameSequence();
+    }
+
     private void FinishEndGameSequence()
     {
         if (isFinishingEndVideo) return;
@@ -245,6 +261,7 @@ public class LevelTransitionTrigger : MonoBehaviour
         {
             endVideoPlayer.prepareCompleted -= OnEndVideoPrepared;
             endVideoPlayer.loopPointReached -= OnEndVideoFinished;
+            endVideoPlayer.errorReceived -= OnEndVideoError;
             if (endVideoPlayer.isPlaying) endVideoPlayer.Stop();
         }
 
@@ -269,6 +286,7 @@ public class LevelTransitionTrigger : MonoBehaviour
         {
             endVideoPlayer.prepareCompleted -= OnEndVideoPrepared;
             endVideoPlayer.loopPointReached -= OnEndVideoFinished;
+            endVideoPlayer.errorReceived -= OnEndVideoError;
             if (endVideoPlayer.targetTexture == runtimeRT)
             {
                 endVideoPlayer.targetTexture = null;

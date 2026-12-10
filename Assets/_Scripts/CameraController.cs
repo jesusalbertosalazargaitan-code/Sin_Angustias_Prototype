@@ -5,6 +5,7 @@ using UnityEngine.SceneManagement;
 using System.Collections;
 using System.Collections.Generic;
 
+[DefaultExecutionOrder(100)]
 public class CameraController : MonoBehaviour
 {
     [Header("Referencias Existentes")]
@@ -27,6 +28,7 @@ public class CameraController : MonoBehaviour
     private Transform cameraRoot;
     private Quaternion armPreLateLocalRot;
     private bool hasArmPreLateRot = false;
+    private readonly RaycastHit[] aimHits = new RaycastHit[12];
     public bool activeCam = false;
 
     void Start()
@@ -57,11 +59,31 @@ public class CameraController : MonoBehaviour
                 armPreLateLocalRot = armBone.localRotation;
                 hasArmPreLateRot = true;
             }
+            if (flashlightTransform != null && flashlightTransform.GetComponent<Light>() == null)
+            {
+                Light[] nestedLights = flashlightTransform.GetComponentsInChildren<Light>(true);
+                for (int i = 0; i < nestedLights.Length; i++)
+                {
+                    if (nestedLights[i] != null && nestedLights[i].type == LightType.Spot)
+                    {
+                        flashlightTransform = nestedLights[i].transform;
+                        break;
+                    }
+                }
+            }
             if (flashlightTransform == null)
             {
-                Light spot = player.GetComponentInChildren<Light>(true);
-                if (spot != null && spot.transform != transform && !spot.transform.IsChildOf(transform))
-                    flashlightTransform = spot.transform;
+                Light[] lights = player.GetComponentsInChildren<Light>(true);
+                for (int i = 0; i < lights.Length; i++)
+                {
+                    Light l = lights[i];
+                    if (l == null || l.type != LightType.Spot) continue;
+                    if (l.transform != transform && !l.transform.IsChildOf(transform))
+                    {
+                        flashlightTransform = l.transform;
+                        break;
+                    }
+                }
             }
         }
 
@@ -176,8 +198,33 @@ public class CameraController : MonoBehaviour
         // 3. Garantiza que la linterna apunte exactamente a donde mira la cámara
         if (useFlashlightPose && flashlightTransform != null && flashlightTransform != transform && activeCam == true)
         {
-            flashlightTransform.rotation = Quaternion.LookRotation(transform.forward, transform.up);
+            AimFlashlightAtCameraGaze();
         }
+    }
+
+    private void AimFlashlightAtCameraGaze()
+    {
+        Ray ray = new Ray(transform.position, transform.forward);
+        Vector3 targetPoint = ray.GetPoint(50f);
+
+        int hitCount = Physics.RaycastNonAlloc(ray, aimHits, 50f, ~0, QueryTriggerInteraction.Ignore);
+        float closestDist = float.MaxValue;
+        for (int i = 0; i < hitCount; i++)
+        {
+            RaycastHit hit = aimHits[i];
+            if (hit.collider == null) continue;
+            if (player != null && (hit.collider.transform == player || hit.collider.transform.IsChildOf(player)))
+                continue;
+            if (hit.distance < 0.75f)
+                continue;
+            if (hit.distance < closestDist)
+            {
+                closestDist = hit.distance;
+                targetPoint = hit.point;
+            }
+        }
+
+        flashlightTransform.LookAt(targetPoint, transform.up);
     }
 
     private Transform FindChildRecursive(Transform parent, string name)

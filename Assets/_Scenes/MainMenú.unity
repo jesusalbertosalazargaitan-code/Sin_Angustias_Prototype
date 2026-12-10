@@ -206,6 +206,7 @@ GameObject:
   - component: {fileID: 33020380}
   - component: {fileID: 33020379}
   - component: {fileID: 33020378}
+  - component: {fileID: 33020381}
   m_Layer: 5
   m_Name: Quit
   m_TagString: Untagged
@@ -327,6 +328,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 33020376}
   m_CullTransparentMesh: 1
+--- !u!114 &33020381
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 33020376}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c986d4bff5f8094683787a4ff5b502c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clickClip: {fileID: 8300000, guid: 1b786eb3f1601f841858c786a73ab8aa, type: 3}
+  volumeScale: 1
 --- !u!1 &72624008
 GameObject:
   m_ObjectHideFlags: 0
@@ -545,6 +560,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   musicSlider: {fileID: 479897092}
   sfxSlider: {fileID: 987658404}
+  narratorSource: {fileID: 0}
   anchoVentana: 1270
   altoVentana: 720
   sceneChange: 1
@@ -662,6 +678,7 @@ GameObject:
   - component: {fileID: 164198539}
   - component: {fileID: 164198538}
   - component: {fileID: 164198537}
+  - component: {fileID: 164198540}
   m_Layer: 5
   m_Name: Regresar
   m_TagString: Untagged
@@ -783,6 +800,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 164198535}
   m_CullTransparentMesh: 1
+--- !u!114 &164198540
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 164198535}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c986d4bff5f8094683787a4ff5b502c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clickClip: {fileID: 8300000, guid: 1b786eb3f1601f841858c786a73ab8aa, type: 3}
+  volumeScale: 1
 --- !u!1 &211619508
 GameObject:
   m_ObjectHideFlags: 0
@@ -1192,7 +1223,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   videoPlayer: {fileID: 289471031}
-  videoClip: {fileID: 32900000, guid: 09c90df509bed9545b2a6e395e1a2f5b, type: 3}
+  videoClip: {fileID: 32900000, guid: 33bf9f1979ac11d439557c4ca16a5c3d, type: 3}
   videoRawImage: {fileID: 478302530}
   videoCanvasRoot: {fileID: 646596002}
   narratorClip: {fileID: 0}
@@ -1404,7 +1435,7 @@ VideoPlayer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 289471027}
   m_Enabled: 1
-  m_VideoClip: {fileID: 32900000, guid: 09c90df509bed9545b2a6e395e1a2f5b, type: 3}
+  m_VideoClip: {fileID: 32900000, guid: 33bf9f1979ac11d439557c4ca16a5c3d, type: 3}
   m_TargetCameraAlpha: 1
   m_TargetCamera3DLayout: 0
   m_TargetCamera: {fileID: 0}
@@ -2374,6 +2405,7 @@ GameObject:
   - component: {fileID: 729054717}
   - component: {fileID: 729054716}
   - component: {fileID: 729054715}
+  - component: {fileID: 729054718}
   m_Layer: 5
   m_Name: options
   m_TagString: Untagged
@@ -2495,6 +2527,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 729054713}
   m_CullTransparentMesh: 1
+--- !u!114 &729054718
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 729054713}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c986d4bff5f8094683787a4ff5b502c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clickClip: {fileID: 8300000, guid: 1b786eb3f1601f841858c786a73ab8aa, type: 3}
+  volumeScale: 1
 --- !u!1 &796269214
 GameObject:
   m_ObjectHideFlags: 0
@@ -3194,6 +3240,7 @@ GameObject:
   - component: {fileID: 1201988943}
   - component: {fileID: 1201988942}
   - component: {fileID: 1201988941}
+  - component: {fileID: 1201988944}
   m_Layer: 5
   m_Name: Play
   m_TagString: Untagged
@@ -3315,6 +3362,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1201988939}
   m_CullTransparentMesh: 1
+--- !u!114 &1201988944
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1201988939}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c986d4bff5f8094683787a4ff5b502c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clickClip: {fileID: 8300000, guid: 1b786eb3f1601f841858c786a73ab8aa, type: 3}
+  volumeScale: 1
 --- !u!1 &1254730484
 GameObject:
   m_ObjectHideFlags: 0
@@ -4365,6 +4426,7 @@ GameObject:
   - component: {fileID: 1686965933}
   - component: {fileID: 1686965932}
   - component: {fileID: 1686965931}
+  - component: {fileID: 1686965934}
   m_Layer: 5
   m_Name: Pantalla
   m_TagString: Untagged
@@ -4486,6 +4548,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1686965929}
   m_CullTransparentMesh: 1
+--- !u!114 &1686965934
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1686965929}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c986d4bff5f8094683787a4ff5b502c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clickClip: {fileID: 8300000, guid: 1b786eb3f1601f841858c786a73ab8aa, type: 3}
+  volumeScale: 1
 --- !u!1 &1714260863
 GameObject:
   m_ObjectHideFlags: 0

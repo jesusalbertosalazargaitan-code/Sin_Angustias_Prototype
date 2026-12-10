@@ -18,6 +18,10 @@ public class GameManager : MonoBehaviour
     public Slider musicSlider;
     public Slider sfxSlider;
 
+    [Header("Audio Narrador (Lvl 1)")]
+    public AudioSource narratorSource;
+    private bool narratorWasPaused = false;
+
     private readonly Dictionary<AudioSource, float> baseAudioVolumes = new Dictionary<AudioSource, float>();
 
     [Header("Configuración de Ventana")]
@@ -47,6 +51,14 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         DynamicGI.UpdateEnvironment();
+        if (narratorSource == null)
+        {
+            GameObject narratorObj = GameObject.Find("Audio_Narrador_Lvl1");
+            if (narratorObj != null)
+            {
+                narratorSource = narratorObj.GetComponent<AudioSource>();
+            }
+        }
         ApplyAllAudioVolumes();
 
         if (options != null)
@@ -145,6 +157,7 @@ public class GameManager : MonoBehaviour
                 Cursor.lockState = CursorLockMode.None; // desbloqueamos el cursor
                 Cursor.visible = true; // hacemos visible el cursor
                 Time.timeScale = 0; // pausamos el tiempo del juego
+                PauseNarratorIfPlaying();
                 pause.SetActive(true); // activamos el menú de pausa
                 return;
             }
@@ -154,6 +167,7 @@ public class GameManager : MonoBehaviour
             Cursor.lockState = CursorLockMode.Locked; // bloqueamos el cursor
             Cursor.visible = false; // hacemos invisible el cursor
             Time.timeScale = 1; // reanudamos el tiempo del juego
+            ResumeNarratorIfPaused();
             if (pause != null) pause.SetActive(false); // desactivamos el menú de pausa
             if (options != null) options.SetActive(false);
         }
@@ -161,6 +175,7 @@ public class GameManager : MonoBehaviour
 
     public void RestartLevel()
     {
+        narratorWasPaused = false;
         Time.timeScale = 1f;
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
@@ -170,6 +185,7 @@ public class GameManager : MonoBehaviour
 
     public void ReturnToMainMenu()
     {
+        narratorWasPaused = false;
         Time.timeScale = 1f;
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
@@ -181,6 +197,7 @@ public class GameManager : MonoBehaviour
         Cursor.lockState = CursorLockMode.Locked; // bloqueamos el cursor
         Cursor.visible = false; // hacemos invisible el cursor
         Time.timeScale = 1; // reanudamos el tiempo del juego
+        ResumeNarratorIfPaused();
         pause.SetActive(false); // desactivamos el menú de pausa
     }
     public void PlayGame() // Metodo para iniciar el juego
@@ -198,8 +215,27 @@ public class GameManager : MonoBehaviour
     }
     public void Options() // Metodo para ir a las opciones
     {
+        PauseNarratorIfPlaying();
         options.SetActive(true); // activamos el menú de opciones
         menu.SetActive(false); // desactivamos el menú principal
+    }
+
+    private void PauseNarratorIfPlaying()
+    {
+        if (narratorSource != null && narratorSource.isPlaying)
+        {
+            narratorSource.Pause();
+            narratorWasPaused = true;
+        }
+    }
+
+    private void ResumeNarratorIfPaused()
+    {
+        if (narratorWasPaused && narratorSource != null)
+        {
+            narratorSource.UnPause();
+            narratorWasPaused = false;
+        }
     }
     public void Back() // Metodo para volver al menu de pausa o principal dependiendo la escena
     {
@@ -239,6 +275,7 @@ public class GameManager : MonoBehaviour
         {
             AudioSource src = sources[i];
             if (src == null) continue;
+            if (src.gameObject.name == "UIButtonSoundPlayer") continue;
 
             if (!baseAudioVolumes.TryGetValue(src, out float baseVol))
             {

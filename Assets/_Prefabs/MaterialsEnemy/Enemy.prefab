@@ -127,7 +127,7 @@ NavMeshAgent:
   m_GameObject: {fileID: 7970415662211546156}
   m_Enabled: 1
   m_AgentTypeID: 0
-  m_Radius: 0.5
+  m_Radius: 0.35
   m_Speed: 3.5
   m_Acceleration: 100
   avoidancePriority: 50
@@ -176,7 +176,6 @@ MonoBehaviour:
   visionRate: 10
   roadRate: 15
   tiempoDeEspera: 3
-  run: 3
   walk: 1.5
   jugador: {fileID: 0}
   walkUp: 0
